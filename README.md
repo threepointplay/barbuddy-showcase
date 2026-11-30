@@ -8,6 +8,8 @@ BarBuddy tells bartenders exactly which drinks to prepare next, removing the nee
 
 Conceived through firsthand industry experience, BarBuddy was independently designed and developed as a proprietary software product combining full-stack software engineering, mathematical optimization, and real-time operational analytics.
 
+This repository showcases BarBuddy's product interfaces, engineering architecture, optimization performance, and selected implementation examples.
+
 **Release: MVP 1.0**
 
 | Up to 38.2% | 385 | 6 | 16+ |
@@ -236,6 +238,6 @@ BarBuddy is independently developed proprietary software.
 
 This repository showcases its product capabilities, engineering architecture, benchmark results, and selected implementation examples. The complete application and proprietary optimization engine remain private.
 
-Additional source-code access and technical walkthroughs may be provided to prospective employers upon request.
+Additional source-code access and technical walkthroughs may be provided upon request.
 
 [Proprietary notice](NOTICE.md)
