@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 712" width="1080" height="712" role="img" aria-labelledby="title desc">
+  <title id="title">P95 ticket wait / Elapsed-time budget</title>
+  <desc id="desc">Four policies across five paired synthetic workloads. Bars start at zero and show arrival-to-READY seconds. Shorter bars indicate lower waits. Data values are printed at each bar end.</desc>
+  <rect width="1080" height="712" rx="20" fill="#141b19"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="35" y="38" fill="#d8f29c" font-size="15" font-weight="700">ELAPSED-TIME BUDGET</text>
+    <text x="35" y="76" fill="#f2f6f2" font-size="31" font-weight="750">P95 ticket wait</text>
+    <text x="35" y="103" fill="#bdccc4" font-size="15">Synthetic ticket arrival to READY</text>
+    <rect x="35" y="122" width="14" height="14" rx="2" fill="#aebbc2"/>
+    <text x="58" y="134" fill="#e6eee8" font-size="15">Live FIFO</text>
+    <rect x="259" y="122" width="14" height="14" rx="2" fill="#64c7be"/>
+    <text x="282" y="134" fill="#e6eee8" font-size="15">Greedy batching</text>
+    <rect x="483" y="122" width="14" height="14" rx="2" fill="#b7adf0"/>
+    <text x="506" y="134" fill="#e6eee8" font-size="15">Weighted heuristic</text>
+    <rect x="707" y="122" width="14" height="14" rx="2" fill="#d8f29c"/>
+    <text x="730" y="134" fill="#e6eee8" font-size="15">Hybrid MILP</text>
+    <line x1="237.00" y1="153" x2="237.00" y2="644" stroke="#40504a"/>
+    <text x="237.00" y="667" fill="#bdccc4" text-anchor="middle" font-size="14">0</text>
+    <line x1="380.60" y1="153" x2="380.60" y2="644" stroke="#40504a"/>
+    <text x="380.60" y="667" fill="#bdccc4" text-anchor="middle" font-size="14">400</text>
+    <line x1="524.20" y1="153" x2="524.20" y2="644" stroke="#40504a"/>
+    <text x="524.20" y="667" fill="#bdccc4" text-anchor="middle" font-size="14">800</text>
+    <line x1="667.80" y1="153" x2="667.80" y2="644" stroke="#40504a"/>
+    <text x="667.80" y="667" fill="#bdccc4" text-anchor="middle" font-size="14">1,200</text>
+    <line x1="811.40" y1="153" x2="811.40" y2="644" stroke="#40504a"/>
+    <text x="811.40" y="667" fill="#bdccc4" text-anchor="middle" font-size="14">1,600</text>
+    <line x1="955.00" y1="153" x2="955.00" y2="644" stroke="#40504a"/>
+    <text x="955.00" y="667" fill="#bdccc4" text-anchor="middle" font-size="14">2,000</text>
+    <text x="35" y="200" fill="#edf4ee" font-size="17" font-weight="650">Light service</text>
+    <rect x="237" y="164" width="28.23" height="12" rx="2" fill="#aebbc2"><title>Light service, Live FIFO: 78.64 s</title></rect>
+    <text x="273.23" y="175" fill="#aebbc2" font-size="13" font-weight="450">78.64</text>
+    <rect x="237" y="183" width="28.23" height="12" rx="2" fill="#64c7be"><title>Light service, Greedy batching: 78.64 s</title></rect>
+    <text x="273.23" y="194" fill="#64c7be" font-size="13" font-weight="450">78.64</text>
+    <rect x="237" y="202" width="27.96" height="12" rx="2" fill="#b7adf0"><title>Light service, Weighted heuristic: 77.88 s</title></rect>
+    <text x="272.96" y="213" fill="#b7adf0" font-size="13" font-weight="450">77.88</text>
+    <rect x="237" y="221" width="27.96" height="12" rx="2" fill="#d8f29c"><title>Light service, Hybrid MILP: 77.88 s</title></rect>
+    <text x="272.96" y="232" fill="#d8f29c" font-size="13" font-weight="700">77.88</text>
+    <line x1="35" y1="252" x2="1038" y2="252" stroke="#283733"/>
+    <text x="35" y="298" fill="#edf4ee" font-size="17" font-weight="650">Busy service</text>
+    <rect x="237" y="262" width="238.47" height="12" rx="2" fill="#aebbc2"><title>Busy service, Live FIFO: 664.25 s</title></rect>
+    <text x="483.47" y="273" fill="#aebbc2" font-size="13" font-weight="450">664.25</text>
+    <rect x="237" y="281" width="170.68" height="12" rx="2" fill="#64c7be"><title>Busy service, Greedy batching: 475.42 s</title></rect>
+    <text x="415.68" y="292" fill="#64c7be" font-size="13" font-weight="450">475.42</text>
+    <rect x="237" y="300" width="174.26" height="12" rx="2" fill="#b7adf0"><title>Busy service, Weighted heuristic: 485.41 s</title></rect>
+    <text x="419.26" y="311" fill="#b7adf0" font-size="13" font-weight="450">485.41</text>
+    <rect x="237" y="319" width="171.41" height="12" rx="2" fill="#d8f29c"><title>Busy service, Hybrid MILP: 477.46 s</title></rect>
+    <text x="416.41" y="330" fill="#d8f29c" font-size="13" font-weight="700">477.46</text>
+    <line x1="35" y1="350" x2="1038" y2="350" stroke="#283733"/>
+    <text x="35" y="396" fill="#edf4ee" font-size="17" font-weight="650">Batching opportunity</text>
+    <rect x="237" y="360" width="273.48" height="12" rx="2" fill="#aebbc2"><title>Batching opportunity, Live FIFO: 761.78 s</title></rect>
+    <text x="518.48" y="371" fill="#aebbc2" font-size="13" font-weight="450">761.78</text>
+    <rect x="237" y="379" width="160.07" height="12" rx="2" fill="#64c7be"><title>Batching opportunity, Greedy batching: 445.87 s</title></rect>
+    <text x="405.07" y="390" fill="#64c7be" font-size="13" font-weight="450">445.87</text>
+    <rect x="237" y="398" width="162.45" height="12" rx="2" fill="#b7adf0"><title>Batching opportunity, Weighted heuristic: 452.50 s</title></rect>
+    <text x="407.45" y="409" fill="#b7adf0" font-size="13" font-weight="450">452.50</text>
+    <rect x="237" y="417" width="153.96" height="12" rx="2" fill="#d8f29c"><title>Batching opportunity, Hybrid MILP: 428.86 s</title></rect>
+    <text x="398.96" y="428" fill="#d8f29c" font-size="13" font-weight="700">428.86</text>
+    <line x1="35" y1="448" x2="1038" y2="448" stroke="#283733"/>
+    <text x="35" y="494" fill="#edf4ee" font-size="17" font-weight="650">Equipment bottleneck</text>
+    <rect x="237" y="458" width="679.33" height="12" rx="2" fill="#aebbc2"><title>Equipment bottleneck, Live FIFO: 1,892.29 s</title></rect>
+    <text x="924.33" y="469" fill="#aebbc2" font-size="13" font-weight="450">1,892.29</text>
+    <rect x="237" y="477" width="679.33" height="12" rx="2" fill="#64c7be"><title>Equipment bottleneck, Greedy batching: 1,892.29 s</title></rect>
+    <text x="924.33" y="488" fill="#64c7be" font-size="13" font-weight="450">1,892.29</text>
+    <rect x="237" y="496" width="653.46" height="12" rx="2" fill="#b7adf0"><title>Equipment bottleneck, Weighted heuristic: 1,820.22 s</title></rect>
+    <text x="898.46" y="507" fill="#b7adf0" font-size="13" font-weight="450">1,820.22</text>
+    <rect x="237" y="515" width="653.46" height="12" rx="2" fill="#d8f29c"><title>Equipment bottleneck, Hybrid MILP: 1,820.22 s</title></rect>
+    <text x="898.46" y="526" fill="#d8f29c" font-size="13" font-weight="700">1,820.22</text>
+    <line x1="35" y1="546" x2="1038" y2="546" stroke="#283733"/>
+    <text x="35" y="592" fill="#edf4ee" font-size="17" font-weight="650">Staging bottleneck</text>
+    <rect x="237" y="556" width="319.23" height="12" rx="2" fill="#aebbc2"><title>Staging bottleneck, Live FIFO: 889.22 s</title></rect>
+    <text x="564.23" y="567" fill="#aebbc2" font-size="13" font-weight="450">889.22</text>
+    <rect x="237" y="575" width="318.50" height="12" rx="2" fill="#64c7be"><title>Staging bottleneck, Greedy batching: 887.17 s</title></rect>
+    <text x="563.50" y="586" fill="#64c7be" font-size="13" font-weight="450">887.17</text>
+    <rect x="237" y="594" width="305.75" height="12" rx="2" fill="#b7adf0"><title>Staging bottleneck, Weighted heuristic: 851.67 s</title></rect>
+    <text x="550.75" y="605" fill="#b7adf0" font-size="13" font-weight="450">851.67</text>
+    <rect x="237" y="613" width="305.75" height="12" rx="2" fill="#d8f29c"><title>Staging bottleneck, Hybrid MILP: 851.67 s</title></rect>
+    <text x="550.75" y="624" fill="#d8f29c" font-size="13" font-weight="700">851.67</text>
+    <text x="237" y="692" fill="#e6eee8" font-size="14" font-weight="600">Ticket wait (seconds)</text>
+    <text x="1038" y="692" fill="#bdccc4" text-anchor="end" font-size="14">Lower is better</text>
+  </g>
+</svg>
