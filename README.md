@@ -24,6 +24,10 @@ This repository showcases BarBuddy's product interfaces, engineering architectur
 
 Python · FastAPI · React · TypeScript · HTML · CSS · REST APIs · WebSockets · PuLP · HiGHS
 
+## Product Demonstration
+
+https://youtu.be/42BzI1JLZ08 
+
 ---
 
 ## The Problem
