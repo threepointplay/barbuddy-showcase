@@ -18,15 +18,19 @@ This repository showcases BarBuddy's product interfaces, engineering architectur
 
 *Performance improvement measured against FIFO scheduling in controlled, deterministic-budget synthetic simulations.*
 
-[![BarBuddy Live Operations](assets/screenshots/live-operations-hero.png)](assets/screenshots/live-operations.png)
+## Product Demonstration
+
+See BarBuddy in action, from intelligent task allocation
+and real-time service coordination to operational analytics
+and optimization benchmarks.
+
+[![Watch the BarBuddy product demonstration](assets/demo/thumbnail.png)](https://youtu.be/42BzI1JLZ08)
+
+[Watch the full demonstration](https://youtu.be/42BzI1JLZ08)
 
 **Technology stack**
 
 Python · FastAPI · React · TypeScript · HTML · CSS · REST APIs · WebSockets · PuLP · HiGHS
-
-## Product Demonstration
-
-https://youtu.be/42BzI1JLZ08 
 
 ---
 
