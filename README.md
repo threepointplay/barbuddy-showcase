@@ -2,7 +2,7 @@
 
 ### Let bartenders make drinks. Let software handle the planning.
 
-**A full-stack, real-time operations management platform for multi-bartender service, with mathematical optimization and applied AI.**
+**A full-stack, real-time operations management platform for multi-bartender service, with mathematical optimization and AI demand forecasting.**
 
 BarBuddy tells bartenders exactly which drinks to prepare next, removing the need to manually prioritize competing tickets, plan preparation sequences, and coordinate shared resources. Bartenders follow instructions on their workstations and focus on their craft, while BarBuddy handles the operational planning behind the scenes.
 
