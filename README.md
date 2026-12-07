@@ -14,6 +14,8 @@ Conceived through firsthand hospitality experience, BarBuddy was independently d
 
 *Wait improvement compares hybrid scheduling with Live FIFO in a controlled, deterministic-budget synthetic batching workload. Ticket wait runs from arrival to READY.*
 
+[Product Demo](#product-demonstration) · [Application Interfaces](#application-interfaces) · [Engineering](#engineering-highlights) · [Optimization](#optimization-engine) · [AI Demand Forecasting](#ai-demand-forecasting) · [Code Samples](#selected-implementation-examples)
+
 ## Product Demonstration
 
 See BarBuddy in action, from intelligent task allocation
