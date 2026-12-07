@@ -1,0 +1,16 @@
+record,cohort,model,horizon_s,origins,resource,unit,mae,bias,projected_workload,realized_workload,projection_p50_ms,projection_p95_ms
+benchmark,matched-synthetic-development,contextual-mean,300,32706,manual_labor_seconds,labor-seconds,189.84276972,5.20882593,,,0.546,1.0861
+benchmark,matched-synthetic-development,contextual-mean,300,32706,blender_unit_seconds,unit-seconds,56.27457933,7.72561087,,,0.546,1.0861
+benchmark,matched-synthetic-development,contextual-mean,300,32706,drink_positions,drink positions,5.369603,0.33992457,,,0.546,1.0861
+benchmark,matched-synthetic-development,xgboost,300,32706,manual_labor_seconds,labor-seconds,159.52831805,0.8363785,,,0.5184,1.0273
+benchmark,matched-synthetic-development,xgboost,300,32706,blender_unit_seconds,unit-seconds,50.62026169,2.90578622,,,0.5184,1.0273
+benchmark,matched-synthetic-development,xgboost,300,32706,drink_positions,drink positions,4.43168336,0.37610729,,,0.5184,1.0273
+benchmark,matched-synthetic-development,lstm,300,32706,manual_labor_seconds,labor-seconds,147.23324238,-15.0450861,,,0.5216,1.019375
+benchmark,matched-synthetic-development,lstm,300,32706,blender_unit_seconds,unit-seconds,49.10569234,1.83235139,,,0.5216,1.019375
+benchmark,matched-synthetic-development,lstm,300,32706,drink_positions,drink positions,4.02922554,-0.25078475,,,0.5216,1.019375
+benchmark,matched-synthetic-development,xgboost-lstm,300,32706,manual_labor_seconds,labor-seconds,147.06328002,-11.07471995,,,0.5276,1.0652
+benchmark,matched-synthetic-development,xgboost-lstm,300,32706,blender_unit_seconds,unit-seconds,49.10071206,2.10071009,,,0.5276,1.0652
+benchmark,matched-synthetic-development,xgboost-lstm,300,32706,drink_positions,drink positions,4.01829551,-0.09406174,,,0.5276,1.0652
+mixed-family-example,synthetic-development,lstm,300,1,manual_labor_seconds,labor-seconds,,,49.80549647,372.0,,
+mixed-family-example,synthetic-development,lstm,300,1,blender_unit_seconds,unit-seconds,,,12.09994428,120.0,,
+mixed-family-example,synthetic-development,lstm,300,1,drink_positions,drink positions,,,1.59783215,8.0,,

@@ -30,4 +30,6 @@ These MVP 2 Python reference excerpts require private types, surrounding impleme
 | [Forecast evaluation](python/forecast-evaluation.py) | Finite count validation, Poisson deviance, signed bias, and matching-origin checks before paired comparisons. | Origin construction, some paired metrics, resampling, and report orchestration. |
 | [Resource workload projection](python/resource-projection.py) | Multiplication of fractional expected counts by recipe shares and resource requirements. | Recipe coefficients, catalog, freshness gates, and projection assembly. |
 
+[Forecasting architecture](../docs/forecasting.md) · [Forecast benchmarks](../docs/forecasting-benchmarks.md) · [Predictive optimization](../docs/predictive-optimization.md)
+
 [Proprietary notice](../NOTICE.md)

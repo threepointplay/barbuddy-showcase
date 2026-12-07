@@ -1,0 +1,12 @@
+study,cohort,strategy,forecast_source,paired_windows,reporting_tickets,labor_weight,equipment_weight,mean_wait_s,paired_mean_wait_change_pct,paired_p95_wait_change_pct,paired_quality_loss_change_pct,tickets_wait_over_300_s,replans,changed_dispatches,shifts_with_changed_mean_wait,mean_shift_dispatch_p95_ms,distinct_consumption_replans,distinct_backlog_replans,cap_flattened_replans,distinct_penalty_replans
+phase5b,selected-synthetic-development,reactive,none,14,199,0.0,0.0,347.21875591,0.0,0.0,0.0,118,1089,0,0,142.62942,,,,
+phase5b,selected-synthetic-development,labor,perfect-demand,14,199,1.0,0.0,347.21875591,0.0,0.0,0.0,118,1089,0,0,161.94223393,,,,
+phase5b,selected-synthetic-development,equipment,perfect-demand,14,199,0.0,1.0,347.21875591,0.0,0.0,0.0,118,1089,0,0,150.62746393,,,,
+phase5b,selected-synthetic-development,combined,perfect-demand,14,199,1.0,1.0,347.21875591,0.0,0.0,0.0,118,1089,0,0,149.61130643,662,639,585,54
+phase5b,selected-synthetic-development,combined-0.25,perfect-demand,14,199,0.25,0.25,347.81091396,0.61281637,0.16038875,0.4289329,118,1088,1,1,150.74467071,,,,
+phase5b,selected-synthetic-development,combined-4,perfect-demand,14,199,4.0,4.0,347.21875591,0.0,0.0,0.0,118,1089,0,0,152.16277821,,,,
+phase5b,selected-synthetic-development,combined-delayed,perfect-demand,14,199,1.0,1.0,347.21875591,0.0,0.0,0.0,118,1089,0,0,149.45464322,,,,
+phase5b,selected-synthetic-development,contextual-mean,contextual-mean,14,199,0.25,0.25,340.57519931,-1.73412475,-0.94325308,2.66521023,115,1081,3,2,143.153095,,,,
+phase5b,selected-synthetic-development,xgboost,xgboost,14,199,0.25,0.25,346.07770112,-0.6869687,-0.77351425,0.80962881,117,1087,2,1,145.27395179,,,,
+phase5b,selected-synthetic-development,lstm,lstm,14,199,0.25,0.25,346.07770112,-0.6869687,-0.77351425,0.80962881,117,1087,2,1,145.19292571,,,,
+phase5b,selected-synthetic-development,ensemble,ensemble,14,199,0.25,0.25,346.07770112,-0.6869687,-0.77351425,0.80962881,117,1087,2,1,146.83767571,,,,

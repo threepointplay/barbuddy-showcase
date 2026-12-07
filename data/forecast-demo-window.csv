@@ -1,0 +1,11 @@
+cohort,origin_spacing_s,bucket_start_s,bucket_end_s,actual_tickets,contextual_mean_expected_tickets,lstm_expected_tickets
+familiar-synthetic-development,30,0,30,0,0.20934131,0.15355165
+familiar-synthetic-development,30,30,60,0,0.20934131,0.15696149
+familiar-synthetic-development,30,60,90,1,0.20934131,0.16039798
+familiar-synthetic-development,30,90,120,0,0.20934131,0.16385917
+familiar-synthetic-development,30,120,150,0,0.20934131,0.16734308
+familiar-synthetic-development,30,150,180,0,0.20934131,0.17084765
+familiar-synthetic-development,30,180,210,1,0.20934131,0.18569066
+familiar-synthetic-development,30,210,240,0,0.20934131,0.17791042
+familiar-synthetic-development,30,240,270,0,0.20934131,0.18146427
+familiar-synthetic-development,30,270,300,0,0.20934131,0.18503018
