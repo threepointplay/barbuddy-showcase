@@ -8,9 +8,9 @@ BarBuddy tells bartenders exactly which drinks to prepare next, removing the nee
 
 Conceived through firsthand hospitality experience, BarBuddy was independently designed and developed as a proprietary software product. Six React and TypeScript interfaces share a Python and FastAPI backend with typed REST commands, revisioned WebSocket updates, live analytics, and constraint-based scheduling. The forecasting research extends this system with short-term demand estimates and advisory resource projections.
 
-| Up to 38.2% | 6 | 446 | 1,409 |
+| Up to 38.2% | 6 | 475+ | 1,409 |
 | :---: | :---: | :---: | :---: |
-| Lower simulated mean ticket wait | Integrated application interfaces | Passing Python tests | Unique simulated shifts in forecasting research |
+| Lower simulated mean ticket wait | Integrated application interfaces | Passing automated tests | Unique simulated shifts in forecasting research |
 
 *Wait improvement compares hybrid scheduling with Live FIFO in a controlled, deterministic-budget synthetic batching workload. Ticket wait runs from arrival to READY.*
 
@@ -204,9 +204,13 @@ The evaluation uses simulated demand. Forecast scores measure count prediction, 
 
 ## Predictive Optimization Research
 
-The resource projector translates expected drink-family counts into incoming labor, equipment processing, and staging workload using recipe requirements. Offline experiments use that workload to score candidate schedules against predicted resource competition. In 14 paired synthetic replay windows, dispatch changed in few replans and small mean-wait reductions coincided with higher estimated quality loss.
+BarBuddy extends demand forecasting into operational decision support through a deterministic resource projection layer. Predicted drink-family counts are translated into anticipated manual labor, equipment processing requirements, staging demand, and shared preparation opportunities.
 
-The application uses reactive scheduling for live service. Confirmed actions govern instruction completion, equipment release, and staging pickup.
+An experimental forecast-aware heuristic evaluates candidate schedules against projected resource competition while protecting existing customers and preserving operational constraints.
+
+Controlled scheduling experiments, including perfect-demand oracle comparisons, identified limitations in the initial predictive objective. Further research focuses on candidate differentiation, penalty saturation, and alignment between forecasting accuracy and operational outcomes.
+
+Live service continues to use the established reactive scheduling engine. Forecasts remain advisory, while confirmed actions and atomic validation govern authoritative execution.
 
 [Resource projection and predictive scheduling results](docs/predictive-optimization.md)
 
