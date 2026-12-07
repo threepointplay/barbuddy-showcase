@@ -2,21 +2,17 @@
 
 ### Let bartenders make drinks. Let software handle the planning.
 
-**A real-time operations management and intelligent planning platform for multi-bartender environments.**
+**A full-stack, real-time operations management platform for multi-bartender service, with mathematical optimization and applied AI.**
 
 BarBuddy tells bartenders exactly which drinks to prepare next, removing the need to manually prioritize competing tickets, plan preparation sequences, and coordinate shared resources. Bartenders follow instructions on their workstations and focus on their craft, while BarBuddy handles the operational planning behind the scenes.
 
-Conceived through firsthand industry experience, BarBuddy was independently designed and developed as a proprietary software product combining full-stack software engineering, mathematical optimization, and real-time operational analytics.
+Conceived through firsthand hospitality experience, BarBuddy was independently designed and developed as a proprietary software product. Six React and TypeScript interfaces share a Python and FastAPI backend with typed REST commands, revisioned WebSocket updates, live analytics, and constraint-based scheduling. The forecasting research extends this system with short-term demand estimates and advisory resource projections.
 
-This repository showcases BarBuddy's product interfaces, engineering architecture, optimization performance, and selected implementation examples.
-
-**Release: MVP 1.0**
-
-| Up to 38.2% | 385 | 6 | 16+ |
+| Up to 38.2% | 6 | 446 | 1,409 |
 | :---: | :---: | :---: | :---: |
-| Lower simulated mean ticket wait | Passing automated tests | Application interfaces | Operational and optimization KPIs |
+| Lower simulated mean ticket wait | Integrated application interfaces | Passing Python tests | Unique simulated shifts in forecasting research |
 
-*Performance improvement measured against FIFO scheduling in controlled, deterministic-budget synthetic simulations.*
+*Wait improvement compares hybrid scheduling with Live FIFO in a controlled, deterministic-budget synthetic batching workload. Ticket wait runs from arrival to READY.*
 
 ## Product Demonstration
 
@@ -24,13 +20,19 @@ See BarBuddy in action, from intelligent task allocation
 and real-time service coordination to operational analytics
 and optimization benchmarks.
 
-[![Watch the BarBuddy product demonstration](assets/demo/thumbnail.png)](https://youtu.be/42BzI1JLZ08)
+[![Watch the BarBuddy product demonstration](assets/demo/thumbnail.jpg)](https://youtu.be/42BzI1JLZ08)
 
 [Watch the full demonstration](https://youtu.be/42BzI1JLZ08)
 
 **Technology stack**
 
-Python · FastAPI · React · TypeScript · HTML · CSS · REST APIs · WebSockets · PuLP · HiGHS
+| Area | Technologies |
+| --- | --- |
+| Frontend | React · TypeScript · HTML · CSS · Vite |
+| Backend and APIs | Python · FastAPI · Pydantic · REST · WebSockets · OpenAPI-generated TypeScript types |
+| Optimization | PuLP · HiGHS · mixed-integer linear programming · heuristic search |
+| Forecasting | NumPy · SciPy · statsmodels · scikit-learn · XGBoost · PyTorch · PyTorch Forecasting |
+| Verification | pytest · Ruff · Vitest · React Testing Library · Playwright · Git · GitHub Actions |
 
 ---
 
@@ -105,13 +107,14 @@ All screenshots were captured from the running application using synthetic demon
 
 | Capability | Implementation |
 | --- | --- |
-| Full-stack development | Modular Python backend and React/TypeScript frontend with six application interfaces |
+| Full-stack development | Six responsive React/TypeScript interfaces, accessible reusable components, a shared operations store, and a modular Python backend |
 | Intelligent planning | Hybrid rolling-horizon optimization combining mixed-integer linear programming (MILP) and heuristic search |
 | Resource scheduling | Coordinated allocation of staff, equipment, and staging capacity |
 | Real-time communication | REST command interfaces and revisioned WebSocket state synchronization |
-| Execution reliability | Validated instruction commitment and authoritative operational state management |
+| Execution reliability | Idempotent REST commands, revision-aware clients, and atomic validation of instruction and resource commitments |
 | Operational intelligence | Interactive dashboards, performance monitoring, and optimization telemetry |
 | Software verification | Automated unit, integration, and multi-client browser testing |
+| Applied AI | Cutoff-safe temporal features, model-specific dataset adapters, persisted inference, resumable evaluation, and recipe-derived workload projection |
 
 ## System Architecture
 
@@ -131,6 +134,7 @@ Key architectural characteristics include:
 - Shared client state across application interfaces.
 - Authoritative operational state management.
 - Independent simulation and optimization evaluation.
+- An advisory forecasting pathway that supplies experimental candidate scores while execution remains authoritative.
 
 [Explore the system architecture →](docs/architecture.md)
 
@@ -150,18 +154,18 @@ Its planning architecture supports:
 - Continuously updated planning decisions.
 - Multi-objective evaluation of ticket waiting time and beverage quality.
 
-The current MVP prioritizes ticket waiting time. Quality-aware optimization is supported, with model coefficients and objective weights remaining configurable for future empirical calibration.
+The deployed configuration prioritizes ticket waiting time. Quality-aware optimization is supported, with model coefficients and objective weights remaining configurable for future empirical calibration.
 
 ### Benchmark Results
 
 BarBuddy was evaluated through controlled discrete-event simulations across five representative workloads and four scheduling policies.
 
-| Benchmark configuration | Maximum reduction in mean ticket wait |
+| Hybrid benchmark configuration | Largest mean ticket wait reduction versus Live FIFO |
 | --- | ---: |
 | Deterministic planning budget | **38.22%** |
 | Elapsed-time planning budget | **36.64%** |
 
-Both maximum improvements were observed in the synthetic batching workload relative to Live FIFO.
+Both hybrid results were recorded in the synthetic batching workload relative to Live FIFO.
 
 [![Scheduling policy comparison under elapsed-time planning budgets](assets/charts/elapsed-mean-wait.svg)](docs/benchmarks.md)
 
@@ -177,6 +181,34 @@ All policies are evaluated using paired synthetic workload conditions, allowing 
 Results demonstrate the potential of intelligent scheduling under controlled assumptions. They do not represent measured restaurant performance or an isolated contribution from the MILP component.
 
 [Benchmark methodology and complete results →](docs/benchmarks.md) · [Aggregate benchmark dataset](data/benchmark-summary.csv)
+
+---
+
+## AI Demand Forecasting
+
+The live optimizer schedules confirmed work. The forecasting subsystem estimates incoming demand from historical POS orders, recent ticket and drink-family counts, calendar and service context, observed seating, and reservation updates visible at the forecast cutoff. It produces expected ticket and drink-family counts across **ten 30-second buckets** over five minutes.
+
+The research implements **13 individual methods and one ensemble**. Statistical methods include rolling average, time-of-day and contextual historical means, SARIMAX, additive Holt–Winters, and TSB. Classical ML includes Random Forest, RBF SVR, and XGBoost. Neural models include two MLP controls, LSTM, and Temporal Fusion Transformer. The ensemble blends XGBoost and LSTM.
+
+![Forecasting pipeline from cutoff-safe observations to expected counts and advisory workload](assets/diagrams/forecasting-pipeline.svg)
+
+![Actual and forecast cumulative ticket arrivals in a median-demand synthetic development window](assets/charts/forecast-vs-actual.svg)
+
+Across **32,706 matched development forecast origins**, the **75% LSTM / 25% XGBoost** blend reduced all-cell Poisson deviance versus the contextual historical mean by **6.7% on familiar** and **4.1% on unseen** synthetic regimes. The blend also led on cumulative ticket MAE. LSTM alone had lower cumulative drink-family MAE in both cohorts.
+
+[![Selected dense-grid forecasting comparisons by synthetic development cohort](assets/charts/forecast-model-comparison.svg)](docs/forecasting-benchmarks.md)
+
+The evaluation uses simulated demand. Forecast scores measure count prediction, and restaurant validation requires empirical venue data.
+
+[Forecasting architecture](docs/forecasting.md) · [Benchmarks and evaluation design](docs/forecasting-benchmarks.md)
+
+## Predictive Optimization Research
+
+The resource projector translates expected drink-family counts into incoming labor, equipment processing, and staging workload using recipe requirements. Offline experiments use that workload to score candidate schedules against predicted resource competition. In 14 paired synthetic replay windows, dispatch changed in few replans and small mean-wait reductions coincided with higher estimated quality loss.
+
+The application uses reactive scheduling for live service. Confirmed actions govern instruction completion, equipment release, and staging pickup.
+
+[Resource projection and predictive scheduling results](docs/predictive-optimization.md)
 
 ---
 
@@ -205,11 +237,11 @@ BarBuddy was developed with an emphasis on modularity, execution correctness, ma
 
 | Verification | Results |
 | --- | ---: |
-| Python unit tests | 197 passed |
-| Python integration tests | 159 passed |
+| Python unit tests | 272 passed |
+| Python integration tests | 174 passed |
 | Frontend automated tests | 29 passed |
-| **Total automated tests** | **385 passed** |
-| Live Playwright browser tests | 2 additional cases passed |
+| **Total Python and frontend passes** | **475 passed** |
+| Live Playwright browser tests | 2 cases passed against the local backend |
 
 Development is supported by Git-based version control and GitHub Actions continuous integration for automated backend quality checks.
 
@@ -231,20 +263,31 @@ Selected source excerpts demonstrate the software engineering practices used thr
 | [React Operations Provider](code-samples/typescript/operations-provider.tsx) | TypeScript state management and component lifecycle |
 | [Accessible UI Components](code-samples/typescript/accessible-table.tsx) | Reusable frontend engineering |
 | [React Integration Test](code-samples/typescript/shared-connection.test.tsx) | Automated verification and lifecycle correctness |
+| [Atomic Command Handling](code-samples/python/atomic-command.py) | Session ownership and idempotent mutation |
+| [Forecast Contract and Temporal Features](code-samples/README.md#forecasting-and-resource-projection) | Immutable inference results and visibility cutoffs |
+| [Direct Multi-Horizon LSTM](code-samples/python/multi-horizon-lstm.py) | PyTorch sequence encoding and per-horizon log rates |
+| [Forecast Evaluation](code-samples/python/forecast-evaluation.py) | Count metrics and paired-origin validation |
+| [Workload Projection](code-samples/python/resource-projection.py) | Fractional expected counts and recipe-weighted workload |
 
 [Browse all implementation examples →](code-samples/README.md)
 
 ## Project Status
 
-BarBuddy MVP 1.0 is a functional, locally deployed software product, integrating intelligent planning, operational execution, real-time communication, and performance analytics into a unified application.
+The locally deployed BarBuddy application integrates intelligent planning, operational execution, real-time communication, and performance analytics. MVP 2 adds a forecasting model portfolio, reproducible development benchmarks, and an advisory resource projector. Forecast-aware heuristic scoring has been evaluated offline.
 
-Future commercial development includes empirical model calibration, production infrastructure, and external system integration.
+### Future Development
 
-## Source Availability
+- Refine the forecast-aware heuristic objective and test predictive integration with the hybrid planner.
+- Validate against venue data, calibrate operational assumptions, and select forecast models using service outcomes.
+- Develop Forecasting Lab and Predictive Operations interfaces, production infrastructure, and external integrations.
+
+## Technical Documentation and Source Availability
+
+[Architecture](docs/architecture.md) · [Optimization benchmarks](docs/benchmarks.md) · [Forecasting](docs/forecasting.md) · [Forecast evaluation](docs/forecasting-benchmarks.md) · [Predictive optimization](docs/predictive-optimization.md) · [Analytics](docs/analytics.md) · [Testing](docs/testing.md)
 
 BarBuddy is independently developed proprietary software.
 
-This repository showcases its product capabilities, engineering architecture, benchmark results, and selected implementation examples. The complete application and proprietary optimization engine remain private.
+This repository showcases its product capabilities, engineering architecture, benchmark results, and selected implementation examples. The complete application, proprietary optimization engine, forecasting training pipelines, and model artifacts remain private.
 
 Additional source-code access and technical walkthroughs may be provided upon request.
 

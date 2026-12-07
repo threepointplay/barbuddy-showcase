@@ -13,9 +13,15 @@
 | Opt-in frontend smoke | 1 skipped | Requires a running local FastAPI demo. |
 | Playwright | 2 discovered | Station-to-pickup navigation and a live multi-client workflow. |
 
+## Current verification
+
+The private implementation passed **446 Python tests** (272 unit and 174 integration) with the forecasting dependencies installed. The frontend run passed **29 tests**, with one opt-in backend smoke test skipped. Backend Ruff lint and formatting checks also passed.
+
+Forecasting coverage includes immutable contracts, report-time cutoffs, leakage prevention, independent shift boundaries, checkpoint round trips, aligned scoring, and finite nonnegative forecasts. Resource projection tests exercise recipe composition and invalid or stale forecasts. Predictive scheduling tests cover candidate scoring, protections for current orders, reactive fallback, and operational regressions. The deterministic MVP 1 benchmark was also checked against its pre-projection reference.
+
 ## Showcase verification
 
-Both existing Playwright cases passed against the local application during showcase preparation, with the live-backend case enabled. That case exercised ticket intake, synchronized instructions, multi-zone collection, equipment work, performance reporting, benchmark navigation, and demo reset. The browser run is separate from the 385 audit passes.
+Both Playwright cases passed against the local application in the original showcase audit and the MVP 2 rerun, with the live-backend case enabled. That case exercised ticket intake, synchronized instructions, multi-zone collection, equipment work, performance reporting, benchmark navigation, and demo reset. The browser run is separate from the 385 audit passes.
 
 ## Continuous integration
 

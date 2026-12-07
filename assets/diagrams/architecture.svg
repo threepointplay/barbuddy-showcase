@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 655" width="1120" height="655" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 811" width="1120" height="811" role="img" aria-labelledby="title desc">
   <title id="title">BarBuddy system architecture</title>
-  <desc id="desc">Six React views share a TypeScript store. Typed REST commands and report requests go to FastAPI, and revisioned WebSocket snapshots return to the store. Execution, authoritative in-memory state, hybrid planning, and session analytics sit behind the service. The Optimization Lab reads offline benchmark exports.</desc>
+  <desc id="desc">Six React views share a TypeScript store. Typed REST commands and report requests go to FastAPI, and revisioned WebSocket snapshots return to the store. Execution, authoritative in-memory state, hybrid planning, and session analytics sit behind the service. The Optimization Lab reads offline benchmark exports. Observations and historical data feed an advisory forecast and resource projection for experimental candidate scoring.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M1 1l6 3-6 3" fill="none" stroke="#a7c3b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -12,10 +12,10 @@
       <path d="M1 1l6 3-6 3" fill="none" stroke="#b7adf0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
-  <rect width="1120" height="655" rx="20" fill="#141b19"/>
+  <rect width="1120" height="811" rx="20" fill="#141b19"/>
   <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
     <text x="32" y="51" fill="#f2f6f2" font-size="32" font-weight="750">BarBuddy system architecture</text>
-    <text x="32" y="78" fill="#b8c9bf" font-size="16">Local operation and offline evaluation</text>
+    <text x="32" y="78" fill="#b8c9bf" font-size="16">Live application, simulation and forecasting research</text>
 
     <rect x="32" y="105" width="1056" height="400" rx="16" fill="#192421" stroke="#3a5046"/>
     <text x="52" y="136" fill="#d8f29c" font-size="15" font-weight="700">LIVE APPLICATION</text>
@@ -43,7 +43,7 @@
       <text x="295" y="286">Live operations</text>
       <text x="142" y="340">Service performance</text>
       <text x="295" y="340">Optimization Lab</text>
-      <text x="901.5" y="236" font-size="17">Execution and validation</text>
+      <text x="901.5" y="236" font-size="17">Atomic execution and validation</text>
       <text x="901.5" y="313" font-size="17">Authoritative in-memory state</text>
       <text x="901.5" y="332" fill="#b8c9bf" font-size="13" font-weight="400">Session state and published revisions</text>
       <text x="824.5" y="420" font-size="16">Hybrid planning</text>
@@ -69,15 +69,40 @@
     </g>
     <path d="M404 235h310" stroke="#a7c3b2" stroke-width="2" marker-end="url(#arrow)"/>
     <path d="M715 317H405" stroke="#d8f29c" stroke-width="2" marker-end="url(#snapshot)"/>
-    <path d="M715 399H405" stroke="#a7c3b2" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <path d="M715 399H405" stroke="#a7c3b2" stroke-width="2" marker-end="url(#arrow)"/>
 
     <rect x="32" y="525" width="1056" height="99" rx="16" fill="#21252d" stroke="#625b82"/>
     <text x="52" y="559" fill="#cbbff2" font-size="15" font-weight="700">OFFLINE EVALUATION</text>
     <rect x="251" y="546" width="265" height="57" rx="7" fill="#2b2d3b" stroke="#625b82"/>
     <rect x="783" y="546" width="285" height="57" rx="7" fill="#2b2d3b" stroke="#625b82"/>
-    <text x="383.5" y="581" fill="#f0eafa" text-anchor="middle" font-size="17" font-weight="650">Offline benchmark exports</text>
+    <text x="383.5" y="581" fill="#f0eafa" text-anchor="middle" font-size="17" font-weight="650">Simulation benchmark exports</text>
     <text x="925.5" y="581" fill="#f0eafa" text-anchor="middle" font-size="17" font-weight="650">Optimization Lab view</text>
     <text x="649.5" y="566" fill="#d5cbed" text-anchor="middle" font-size="14">Precomputed policy outcomes</text>
     <path d="M533 581h232" stroke="#b7adf0" stroke-width="2" marker-end="url(#offline)"/>
+    <rect x="32" y="642" width="1056" height="137" rx="16" fill="#21252d" stroke="#625b82"/>
+    <text x="52" y="671" fill="#cbbff2" font-size="15" font-weight="700">ADVISORY FORECASTING AND OFFLINE RESEARCH</text>
+    <g fill="#2b2d3b" stroke="#625b82">
+      <rect x="52" y="688" width="214" height="66" rx="7"/>
+      <rect x="302" y="688" width="224" height="66" rx="7"/>
+      <rect x="562" y="688" width="222" height="66" rx="7"/>
+      <rect x="820" y="688" width="248" height="66" rx="7"/>
+    </g>
+    <g fill="#f0eafa" text-anchor="middle" font-size="17" font-weight="650">
+      <text x="159" y="716">Operational observations</text>
+      <text x="414" y="716">Forecast providers</text>
+      <text x="673" y="716">Resource projection</text>
+      <text x="944" y="716">Candidate scoring</text>
+    </g>
+    <g fill="#d5cbed" text-anchor="middle" font-size="14">
+      <text x="159" y="738">Historical data and visible events</text>
+      <text x="414" y="738">Cutoff-safe statistical and ML inputs</text>
+      <text x="673" y="738">Expected counts to workload</text>
+      <text x="944" y="738">Experimental heuristic replay</text>
+    </g>
+    <g stroke="#b7adf0" stroke-width="2" marker-end="url(#offline)">
+      <path d="M271 720h26"/>
+      <path d="M531 720h26"/>
+      <path d="M789 720h26" stroke-dasharray="5 4"/>
+    </g>
   </g>
 </svg>
