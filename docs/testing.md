@@ -1,28 +1,20 @@
 # Software quality and testing
 
-## Accepted MVP audit
+## Public verification
 
-**385 automated Python and frontend tests passed** in the evidence audit for `v1.0.0-mvp`.
+The public showcase passed **159 pytest cases**, **29 Vitest cases**, and **one standalone Playwright case**. The live-backend Vitest smoke case and the live multi-client Playwright case are opt-in checks that require the complete application.
 
-| Suite | Audit result | Scope |
-| --- | ---: | --- |
-| Python unit | 197 passed | Domain behavior, planning and estimation components, and telemetry. |
-| Python integration | 159 passed | API behavior, execution, optimization, and simulation across components. |
-| Python total | 356 passed | Unit and integration combined. |
-| Frontend | 29 passed | Client transport, shared state, routes, and behavior in React components. |
-| Opt-in frontend smoke | 1 skipped | Requires a running local FastAPI demo. |
-| Playwright | 2 discovered | Station-to-pickup navigation and a live multi-client workflow. |
+| Check | Coverage | Requirement |
+| --- | --- | --- |
+| Python unit suite | Immutable domain models, catalog, telemetry, report-time cutoffs, leakage prevention, feature alignment, model checkpoint round trips and replay consistency | Install `.[forecasting-phase4,milp,dev]` to run the full public Python suite, including the standalone HiGHS tests |
+| Python execution integration | Concurrent claims on the same bartender, drink, equipment and staging capacity, atomic rejection and pickup/reuse races | Runs with plain pytest after installing the project and test dependencies |
+| API integration | REST and WebSocket contracts, concurrent commands, revision supersession, and recovery | Requires the full application and its planner. The source remains at `tests/integration/test_api.py` for inspection |
+| Frontend unit and component tests | Request and socket transport, revision-aware state, view behavior, and archived benchmark navigation | Run `npm test` from `frontend/` |
+| Playwright | Station-to-pickup navigation and a live three-client service flow | Navigation runs from the public tree. The opt-in live case requires the complete local backend |
+| Live API smoke | Real WebSocket traffic and idempotent command workflow | Requires the complete local backend |
 
-## Current verification
+The public GitHub Actions workflow runs the Python suite with the forecasting and MILP extras on Ubuntu and runs frontend lint, formatting, Vitest, the production build and browser navigation in a second job. [CI workflow](../.github/workflows/ci.yml) · [Local commands](implementation.md#run-the-disclosed-components)
 
-The private implementation passed **446 Python tests** (272 unit and 174 integration) with the forecasting dependencies installed. The frontend run passed **29 tests**, with one opt-in backend smoke test skipped. Backend Ruff lint and formatting checks also passed.
+## Full application audit
 
-Forecasting coverage includes immutable contracts, report-time cutoffs, leakage prevention, independent shift boundaries, checkpoint round trips, aligned scoring, and finite nonnegative forecasts. Resource projection tests exercise recipe composition and invalid or stale forecasts. Predictive scheduling tests cover candidate scoring, protections for current orders, reactive fallback, and operational regressions. The deterministic MVP 1 benchmark was also checked against its pre-projection reference.
-
-## Showcase verification
-
-Both Playwright cases passed against the local application in the original showcase audit and the MVP 2 rerun, with the live-backend case enabled. That case exercised ticket intake, synchronized instructions, multi-zone collection, equipment work, performance reporting, benchmark navigation, and demo reset. The browser run is separate from the 385 audit passes.
-
-## Continuous integration
-
-The private source uses Git-based development. The GitHub Actions workflow runs the backend quality job on pushes and pull requests. It sets up the project's Python version on Ubuntu, installs the project with development dependencies, runs Ruff lint and format checks, and runs pytest. The frontend and Playwright suites have separate local commands and are outside this workflow's scope.
+The archived MVP 2 audit recorded 446 Python passes (272 unit and 174 integration), 29 frontend passes, and a separate two-case Playwright run against the full local backend. One opt-in Vitest smoke case was skipped. These figures describe the full local application audit. The source and tooling above cover the tests available in this distribution.

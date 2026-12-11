@@ -37,7 +37,7 @@ Latency starts after the demand forecast has been built. The example and benchma
 
 ## Phase 5B scheduling experiments
 
-The heuristic compares complete continuations on one snapshot. For each time bucket it subtracts candidate labor and equipment use from nominal capacity and carries forecast work forward as nonnegative backlog. It measures the excess backlog over the same arrivals with empty current-work capacity. Dividing by per-bucket capacity converts that excess into equivalent capacity buckets. A weighted, capped penalty adds this quantity to the reactive score. Current-ticket delay and reactive-cost limits protect existing orders. Missing, stale, degraded, or mismatched projections and expired scoring budgets return to the reactive incumbent.
+The offline heuristic tested how forecasted arrivals could change the resource demands assessed for a candidate schedule. Candidate scores were advisory and the reactive path remained available when a forecast could not be used. The projection-to-planner implementation and objective details remain private. [Source boundary](../src/barbuddy/forecasting/OMITTED.md)
 
 The offline replay used 14 selected development windows across two seeds and seven scenarios, with 199 reporting-cohort tickets. Each policy saw matched arrival and duration inputs. Ticket waits run from arrival to READY for tickets in the central reporting window. Percent changes average paired per-shift changes. The oracle receives realized five-minute arrivals from the simulator. Cached providers use the most recent eligible forecast from the 30-second grid. The oracle comparison also differs in update timing.
 

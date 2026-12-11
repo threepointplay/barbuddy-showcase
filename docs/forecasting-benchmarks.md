@@ -1,6 +1,6 @@
 # Demand forecasting benchmarks
 
-BarBuddy's forecasting studies use synthetic development data and evaluate matched five-minute forecast windows. The simulator models walk-ins, bookings, cancellations, no-shows, delayed seating, repeat rounds, and surges. The combined audit covers **1,409 deduplicated simulated shifts**. This includes 1,349 from the main and legacy studies and 60 from a separate chronological fixture. The 64 final holdout assignments remain reserved.
+BarBuddy's forecasting studies use synthetic development data and evaluate matched five-minute forecast windows. The simulator models walk-ins, bookings, cancellations, no-shows, delayed seating, repeat rounds, and surges. The combined audit covers **1,409 deduplicated simulated shifts**. This includes 1,349 from the main and legacy studies and 60 from a separate chronological fixture. The 64 final synthetic assignments were counted in the audit and excluded from the reported scoring. The published generator makes the assignments reproducible.
 
 ## Evaluation design
 

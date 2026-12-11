@@ -1,6 +1,6 @@
 # System architecture
 
-BarBuddy is a locally deployed application with six React interfaces backed by a modular FastAPI service. Bartender and pickup clients focus on station work. Managers use Live operations, Service performance, and the Optimization Lab. Station selection provides the entry point.
+BarBuddy runs locally as an application with six React interfaces backed by a modular FastAPI service. Bartender and pickup clients focus on station work. Managers use Live operations, Service performance, and the Optimization Lab. Station selection provides the entry point.
 
 ![Six React views share a TypeScript store and communicate with FastAPI. Benchmark exports feed the Optimization Lab, and forecasting informs an offline advisory pathway.](../assets/diagrams/architecture.svg)
 
@@ -23,3 +23,5 @@ Operational observations and historical records feed cutoff-safe features and th
 ## Offline evaluation
 
 The simulator compares policies on paired synthetic workloads. Checked-in exports supply the Optimization Lab's filters, charts, and results. Those results are independent of the live session's tickets and resource measurements. [Benchmark methodology and aggregate results](benchmarks.md).
+
+[Explore the source tree and runnable components](implementation.md)
