@@ -9,7 +9,6 @@ from uuid import uuid4
 
 import pytest
 from anyio import CancelScope
-from barbuddy.optimization.hybrid import HybridOptimizer
 from fastapi.testclient import TestClient
 
 from barbuddy.api.main import app, create_app, local_demo
@@ -19,6 +18,7 @@ from barbuddy.execution.controller import ExecutionController
 from barbuddy.execution.planning_telemetry import PlanningTelemetry
 from barbuddy.execution.service import ApplicationService
 from barbuddy.execution.telemetry import SessionTelemetry
+from barbuddy.optimization.hybrid import HybridOptimizer
 from barbuddy.simulation.policies import Dispatch, HybridPolicy, LiveFifo
 
 API = "/api/v1"

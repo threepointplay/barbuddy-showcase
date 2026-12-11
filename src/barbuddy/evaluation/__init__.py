@@ -1,6 +1,6 @@
 """Evaluate hypothetical schedules without mutating live BARBUDDY state."""
 
-# The schedule evaluator is withheld.
+from .evaluator import ScheduleEvaluator
 from .models import (
     EvaluationConfig,
     InstructionTiming,
@@ -20,5 +20,6 @@ __all__ = [
     "ProjectedZoneUse",
     "ProposedSchedule",
     "ScheduleEvaluation",
+    "ScheduleEvaluator",
     "TicketTiming",
 ]
