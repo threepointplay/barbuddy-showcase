@@ -30,4 +30,8 @@ The immutable inference contract validates model identity, timestamps, bucket se
 
 The deterministic resource projector turns expected family counts into advisory arrival workload. The offline scoring path falls back to the reactive heuristic when that input is unavailable or unsuitable. Observed operational events and atomic commitment govern the live state.
 
-[Forecast contract and cutoff excerpts](../code-samples/README.md#forecasting-and-resource-projection) · [Forecast evaluation](forecasting-benchmarks.md) · [Resource projection and predictive optimization](predictive-optimization.md) · [System architecture](architecture.md)
+[Forecast contract](../src/barbuddy/forecasting/contract.py) · [Cutoff-aware observations](../src/barbuddy/forecasting/observations.py) · [Forecast evaluation](forecasting-benchmarks.md) · [Resource projection and predictive optimization](predictive-optimization.md) · [System architecture](architecture.md)
+
+## Reproduce the research
+
+The project includes its synthetic demand generator, classical experiment harness, factorial and neural runs, and the Phase 4 model and ensemble comparison. Each stage retains its original entry point and experiment outputs are generated locally. The earlier Phase 2 evaluation suffix was used in that study. Phase 4 scores the familiar and unseen development cohorts. The final synthetic assignment set is visible through the deterministic generator and remains unscored in the reported evaluation. [Synthetic data](synthetic-demand.md) · [Classical forecasting](classical-forecasting.md) · [Classical experiments](forecasting-phase25.md) · [Neural experiments](forecasting-phase3a.md) · [Phase 4 reproduction](forecasting-phase4.md)

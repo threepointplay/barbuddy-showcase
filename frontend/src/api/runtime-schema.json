@@ -1,0 +1,3537 @@
+{
+  "components": {
+    "BacklogPoint": {
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "At"
+        },
+        "tickets": {
+          "type": "integer",
+          "title": "Tickets"
+        },
+        "drinks": {
+          "type": "integer",
+          "title": "Drinks"
+        }
+      },
+      "type": "object",
+      "required": ["at", "tickets", "drinks"],
+      "title": "BacklogPoint"
+    },
+    "Bartender": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "clocked_in": {
+          "type": "boolean",
+          "title": "Clocked In",
+          "default": false
+        },
+        "active_instruction_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Active Instruction Id"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Display Name"
+        }
+      },
+      "type": "object",
+      "required": ["id", "clocked_in", "active_instruction_id", "display_name"],
+      "title": "Bartender"
+    },
+    "Batch": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "drink_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Drink Ids"
+        }
+      },
+      "type": "object",
+      "required": ["id", "drink_ids"],
+      "title": "Batch"
+    },
+    "BatchPolicy": {
+      "properties": {
+        "group": {
+          "type": "string",
+          "title": "Group"
+        },
+        "max_size": {
+          "type": "integer",
+          "title": "Max Size",
+          "default": 1
+        },
+        "allow_cross_definition": {
+          "type": "boolean",
+          "title": "Allow Cross Definition",
+          "default": false
+        },
+        "allow_mixed_modifiers": {
+          "type": "boolean",
+          "title": "Allow Mixed Modifiers",
+          "default": false
+        }
+      },
+      "type": "object",
+      "required": [
+        "group",
+        "max_size",
+        "allow_cross_definition",
+        "allow_mixed_modifiers"
+      ],
+      "title": "BatchPolicy",
+      "description": "Conservative grouping permissions, not a physical recipe validation engine.\n\nMatching group is necessary, not sufficient: both definitions must explicitly\nopt into cross-definition batching and mixed-modifier preparation."
+    },
+    "Commitment": {
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "title": "Revision"
+        },
+        "rejection_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rejection Reason"
+        }
+      },
+      "type": "object",
+      "required": ["revision", "rejection_reason"],
+      "title": "Commitment"
+    },
+    "Configuration": {
+      "properties": {
+        "mode": {
+          "type": "string",
+          "const": "unauthenticated_local_demo",
+          "title": "Mode",
+          "default": "unauthenticated_local_demo"
+        },
+        "demo_reset_enabled": {
+          "type": "boolean",
+          "title": "Demo Reset Enabled"
+        },
+        "optimizer": {
+          "$ref": "#/components/schemas/HybridConfig"
+        },
+        "objective": {
+          "$ref": "#/components/schemas/EvaluationConfig"
+        },
+        "duration": {
+          "$ref": "#/components/schemas/DurationConfig"
+        },
+        "estimated_pickup_seconds": {
+          "type": "number",
+          "title": "Estimated Pickup Seconds"
+        }
+      },
+      "type": "object",
+      "required": [
+        "mode",
+        "demo_reset_enabled",
+        "optimizer",
+        "objective",
+        "duration",
+        "estimated_pickup_seconds"
+      ],
+      "title": "Configuration"
+    },
+    "CurrentInstruction": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "title": "Revision",
+          "minimum": 0
+        },
+        "instruction": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Instruction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drinks": {
+          "items": {
+            "$ref": "#/components/schemas/Drink"
+          },
+          "type": "array",
+          "title": "Drinks"
+        }
+      },
+      "type": "object",
+      "required": ["session_id", "revision", "instruction", "drinks"],
+      "title": "CurrentInstruction"
+    },
+    "DispatchAction": {
+      "properties": {
+        "instruction_id": {
+          "type": "string",
+          "title": "Instruction Id"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/InstructionType"
+        },
+        "bartender_id": {
+          "type": "string",
+          "title": "Bartender Id"
+        },
+        "drink_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Drink Ids"
+        },
+        "final_drink_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Final Drink Ids"
+        },
+        "predecessor_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Predecessor Ids"
+        },
+        "equipment_job_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Equipment Job Id"
+        },
+        "batch_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Batch Id"
+        },
+        "staging_destinations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object",
+          "title": "Staging Destinations"
+        }
+      },
+      "type": "object",
+      "required": [
+        "instruction_id",
+        "kind",
+        "bartender_id",
+        "drink_ids",
+        "final_drink_ids",
+        "predecessor_ids",
+        "equipment_job_id",
+        "batch_id",
+        "staging_destinations"
+      ],
+      "title": "DispatchAction"
+    },
+    "DispatchDiagnostics": {
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "selected_action_ineligible",
+                "no_feasible_continuation",
+                "planning_exception",
+                "commitment_rejected"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "selected_continuation_committed",
+                "superseded",
+                "no_work_available"
+              ]
+            }
+          ],
+          "title": "Reason"
+        },
+        "checked_revision": {
+          "type": "integer",
+          "title": "Checked Revision"
+        },
+        "selected_objective": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected Objective"
+        },
+        "fifo_objective": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fifo Objective"
+        },
+        "selected_wait_cost": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected Wait Cost"
+        },
+        "fifo_wait_cost": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fifo Wait Cost"
+        },
+        "selected_action": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/DispatchAction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "predicted_start_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Predicted Start Seconds"
+        },
+        "immediate_status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "eligible",
+                "future_start",
+                "bartender_unavailable",
+                "predecessor_incomplete",
+                "equipment_capacity",
+                "equipment_finish_pending",
+                "staging_reservation_rejected"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Immediate Status"
+        },
+        "selected_commitment": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Commitment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baseline_equivalence": {
+          "type": "string",
+          "enum": ["equivalent", "different", "unknown"],
+          "title": "Baseline Equivalence"
+        },
+        "fifo_fallbacks": {
+          "items": {
+            "$ref": "#/components/schemas/FifoFallback"
+          },
+          "type": "array",
+          "title": "Fifo Fallbacks"
+        },
+        "issued_action": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/DispatchAction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "planning_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Planning Error"
+        }
+      },
+      "type": "object",
+      "required": [
+        "reason",
+        "checked_revision",
+        "selected_objective",
+        "fifo_objective",
+        "selected_wait_cost",
+        "fifo_wait_cost",
+        "selected_action",
+        "predicted_start_seconds",
+        "immediate_status",
+        "selected_commitment",
+        "baseline_equivalence",
+        "fifo_fallbacks",
+        "issued_action",
+        "planning_error"
+      ],
+      "title": "DispatchDiagnostics"
+    },
+    "DispatchSummary": {
+      "properties": {
+        "optimized_selections": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object",
+          "title": "Optimized Selections"
+        },
+        "optimized_commitment_attempts": {
+          "type": "integer",
+          "title": "Optimized Commitment Attempts"
+        },
+        "optimized_commitments": {
+          "type": "integer",
+          "title": "Optimized Commitments"
+        },
+        "committed_instructions": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object",
+          "title": "Committed Instructions"
+        },
+        "optimized_passes_with_fallback": {
+          "type": "integer",
+          "title": "Optimized Passes With Fallback"
+        },
+        "optimized_fallback_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Optimized Fallback Percent"
+        },
+        "fallback_invocations_after_optimized_selection": {
+          "type": "integer",
+          "title": "Fallback Invocations After Optimized Selection"
+        },
+        "successful_fallbacks": {
+          "type": "integer",
+          "title": "Successful Fallbacks"
+        },
+        "unsuccessful_fallbacks": {
+          "type": "integer",
+          "title": "Unsuccessful Fallbacks"
+        },
+        "superseded_fallbacks": {
+          "type": "integer",
+          "title": "Superseded Fallbacks"
+        },
+        "fallback_triggers": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object",
+          "title": "Fallback Triggers"
+        },
+        "controller_rejections": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object",
+          "title": "Controller Rejections"
+        },
+        "fifo_equivalence": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object",
+          "title": "Fifo Equivalence"
+        },
+        "optimized_selections_without_immediate_work": {
+          "type": "integer",
+          "title": "Optimized Selections Without Immediate Work"
+        },
+        "superseded_passes": {
+          "type": "integer",
+          "title": "Superseded Passes"
+        }
+      },
+      "type": "object",
+      "required": [
+        "optimized_selections",
+        "optimized_commitment_attempts",
+        "optimized_commitments",
+        "committed_instructions",
+        "optimized_passes_with_fallback",
+        "optimized_fallback_percent",
+        "fallback_invocations_after_optimized_selection",
+        "successful_fallbacks",
+        "unsuccessful_fallbacks",
+        "superseded_fallbacks",
+        "fallback_triggers",
+        "controller_rejections",
+        "fifo_equivalence",
+        "optimized_selections_without_immediate_work",
+        "superseded_passes"
+      ],
+      "title": "DispatchSummary"
+    },
+    "Drink": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "ticket_id": {
+          "type": "string",
+          "title": "Ticket Id"
+        },
+        "definition_id": {
+          "type": "string",
+          "title": "Definition Id"
+        },
+        "modifiers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Modifiers",
+          "default": []
+        },
+        "state": {
+          "$ref": "#/components/schemas/DrinkState",
+          "default": "NOT_STARTED"
+        }
+      },
+      "type": "object",
+      "required": ["id", "ticket_id", "definition_id", "modifiers", "state"],
+      "title": "Drink"
+    },
+    "DrinkDefinition": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name"
+        },
+        "preparation": {
+          "$ref": "#/components/schemas/PreparationProfile"
+        },
+        "quality": {
+          "$ref": "#/components/schemas/QualityProfile"
+        },
+        "batching": {
+          "$ref": "#/components/schemas/BatchPolicy"
+        }
+      },
+      "type": "object",
+      "required": ["id", "name", "preparation", "quality", "batching"],
+      "title": "DrinkDefinition"
+    },
+    "DrinkState": {
+      "type": "string",
+      "enum": ["NOT_STARTED", "STARTED", "READY"],
+      "title": "DrinkState"
+    },
+    "DurationConfig": {
+      "properties": {
+        "per_modified_drink_seconds": {
+          "type": "number",
+          "title": "Per Modified Drink Seconds"
+        },
+        "per_extra_modifier_variant_seconds": {
+          "type": "number",
+          "title": "Per Extra Modifier Variant Seconds"
+        },
+        "per_extra_glassware_kind_seconds": {
+          "type": "number",
+          "title": "Per Extra Glassware Kind Seconds"
+        },
+        "per_extra_ingredient_group_seconds": {
+          "type": "number",
+          "title": "Per Extra Ingredient Group Seconds"
+        },
+        "per_extra_staging_zone_seconds": {
+          "type": "number",
+          "title": "Per Extra Staging Zone Seconds"
+        },
+        "preparation_family_switch_seconds": {
+          "type": "number",
+          "title": "Preparation Family Switch Seconds"
+        },
+        "retrieval_first_drink_seconds": {
+          "type": "number",
+          "title": "Retrieval First Drink Seconds"
+        },
+        "retrieval_additional_drink_seconds": {
+          "type": "number",
+          "title": "Retrieval Additional Drink Seconds"
+        },
+        "per_extra_prelaid_glass_savings_seconds": {
+          "type": "number",
+          "title": "Per Extra Prelaid Glass Savings Seconds"
+        },
+        "per_repeated_glass_kind_savings_seconds": {
+          "type": "number",
+          "title": "Per Repeated Glass Kind Savings Seconds"
+        },
+        "per_shared_ingredient_group_savings_seconds": {
+          "type": "number",
+          "title": "Per Shared Ingredient Group Savings Seconds"
+        },
+        "per_shared_tool_group_savings_seconds": {
+          "type": "number",
+          "title": "Per Shared Tool Group Savings Seconds"
+        },
+        "per_extra_grouped_drink_coordination_seconds": {
+          "type": "number",
+          "title": "Per Extra Grouped Drink Coordination Seconds"
+        },
+        "per_extra_preparation_family_in_group_seconds": {
+          "type": "number",
+          "title": "Per Extra Preparation Family In Group Seconds"
+        },
+        "max_grouped_setup_savings_fraction": {
+          "type": "number",
+          "title": "Max Grouped Setup Savings Fraction"
+        },
+        "consecutive_same_glassware_seconds": {
+          "type": "number",
+          "title": "Consecutive Same Glassware Seconds"
+        },
+        "consecutive_shared_ingredient_seconds": {
+          "type": "number",
+          "title": "Consecutive Shared Ingredient Seconds"
+        },
+        "consecutive_shared_tool_seconds": {
+          "type": "number",
+          "title": "Consecutive Shared Tool Seconds"
+        },
+        "max_consecutive_savings_fraction": {
+          "type": "number",
+          "title": "Max Consecutive Savings Fraction"
+        }
+      },
+      "type": "object",
+      "title": "DurationConfig",
+      "required": [
+        "per_modified_drink_seconds",
+        "per_extra_modifier_variant_seconds",
+        "per_extra_glassware_kind_seconds",
+        "per_extra_ingredient_group_seconds",
+        "per_extra_staging_zone_seconds",
+        "preparation_family_switch_seconds",
+        "retrieval_first_drink_seconds",
+        "retrieval_additional_drink_seconds",
+        "per_extra_prelaid_glass_savings_seconds",
+        "per_repeated_glass_kind_savings_seconds",
+        "per_shared_ingredient_group_savings_seconds",
+        "per_shared_tool_group_savings_seconds",
+        "per_extra_grouped_drink_coordination_seconds",
+        "per_extra_preparation_family_in_group_seconds",
+        "max_grouped_setup_savings_fraction",
+        "consecutive_same_glassware_seconds",
+        "consecutive_shared_ingredient_seconds",
+        "consecutive_shared_tool_seconds",
+        "max_consecutive_savings_fraction"
+      ]
+    },
+    "Equipment": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "kind": {
+          "type": "string",
+          "title": "Kind"
+        },
+        "capacity": {
+          "type": "integer",
+          "title": "Capacity",
+          "default": 1
+        }
+      },
+      "type": "object",
+      "required": ["id", "kind", "capacity"],
+      "title": "Equipment"
+    },
+    "EquipmentJob": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "equipment_id": {
+          "type": "string",
+          "title": "Equipment Id"
+        },
+        "drink_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Drink Ids"
+        },
+        "estimated_duration": {
+          "type": "string",
+          "format": "duration",
+          "title": "Estimated Duration"
+        },
+        "state": {
+          "$ref": "#/components/schemas/EquipmentJobState",
+          "default": "NOT_STARTED"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Started At"
+        },
+        "estimated_finish_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Estimated Finish At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "equipment_id",
+        "drink_ids",
+        "estimated_duration",
+        "state",
+        "started_at",
+        "estimated_finish_at"
+      ],
+      "title": "EquipmentJob"
+    },
+    "EquipmentJobState": {
+      "type": "string",
+      "enum": ["NOT_STARTED", "STARTED", "DONE"],
+      "title": "EquipmentJobState"
+    },
+    "EquipmentView": {
+      "properties": {
+        "units": {
+          "items": {
+            "$ref": "#/components/schemas/Equipment"
+          },
+          "type": "array",
+          "title": "Units"
+        },
+        "jobs": {
+          "items": {
+            "$ref": "#/components/schemas/EquipmentJob"
+          },
+          "type": "array",
+          "title": "Jobs"
+        },
+        "occupied_job_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Occupied Job Ids"
+        },
+        "uncertain_job_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Uncertain Job Ids"
+        },
+        "free_slots_by_equipment_id": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object",
+          "title": "Free Slots By Equipment Id"
+        }
+      },
+      "type": "object",
+      "required": [
+        "units",
+        "jobs",
+        "occupied_job_ids",
+        "uncertain_job_ids",
+        "free_slots_by_equipment_id"
+      ],
+      "title": "EquipmentView"
+    },
+    "ErrorDetail": {
+      "properties": {
+        "code": {
+          "type": "string",
+          "title": "Code"
+        },
+        "message": {
+          "type": "string",
+          "title": "Message"
+        },
+        "issues": {
+          "anyOf": [
+            {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Issues"
+        }
+      },
+      "type": "object",
+      "required": ["code", "message"],
+      "title": "ErrorDetail"
+    },
+    "ErrorResponse": {
+      "properties": {
+        "error": {
+          "$ref": "#/components/schemas/ErrorDetail"
+        }
+      },
+      "type": "object",
+      "required": ["error"],
+      "title": "ErrorResponse"
+    },
+    "EvaluationConfig": {
+      "properties": {
+        "time_weight": {
+          "type": "number",
+          "title": "Time Weight"
+        },
+        "quality_weight": {
+          "type": "number",
+          "title": "Quality Weight"
+        },
+        "time_scale": {
+          "type": "number",
+          "title": "Time Scale"
+        },
+        "quality_scale": {
+          "type": "number",
+          "title": "Quality Scale"
+        },
+        "lateness_threshold_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lateness Threshold Seconds"
+        },
+        "lateness_penalty_per_second_squared": {
+          "type": "number",
+          "title": "Lateness Penalty Per Second Squared"
+        },
+        "estimated_equipment_clear_seconds": {
+          "type": "number",
+          "title": "Estimated Equipment Clear Seconds"
+        },
+        "estimated_pickup_delay_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Estimated Pickup Delay Seconds"
+        },
+        "reserve_on_equipment_start": {
+          "type": "boolean",
+          "title": "Reserve On Equipment Start"
+        }
+      },
+      "type": "object",
+      "title": "EvaluationConfig",
+      "required": [
+        "time_weight",
+        "quality_weight",
+        "time_scale",
+        "quality_scale",
+        "lateness_threshold_seconds",
+        "lateness_penalty_per_second_squared",
+        "estimated_equipment_clear_seconds",
+        "estimated_pickup_delay_seconds",
+        "reserve_on_equipment_start"
+      ]
+    },
+    "FifoFallback": {
+      "properties": {
+        "trigger": {
+          "type": "string",
+          "enum": [
+            "selected_action_ineligible",
+            "no_feasible_continuation",
+            "planning_exception",
+            "commitment_rejected"
+          ],
+          "title": "Trigger"
+        },
+        "proposed": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/DispatchAction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commitment": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Commitment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "committed": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/DispatchAction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "planning_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Planning Error"
+        },
+        "equivalence": {
+          "type": "string",
+          "enum": ["equivalent", "different", "unknown"],
+          "title": "Equivalence",
+          "default": "unknown"
+        }
+      },
+      "type": "object",
+      "required": [
+        "trigger",
+        "proposed",
+        "commitment",
+        "committed",
+        "planning_error",
+        "equivalence"
+      ],
+      "title": "FifoFallback"
+    },
+    "Health": {
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "ok",
+          "title": "Status",
+          "default": "ok"
+        }
+      },
+      "type": "object",
+      "title": "Health",
+      "required": ["status"]
+    },
+    "HybridConfig": {
+      "properties": {
+        "budget": {
+          "$ref": "#/components/schemas/PlanningBudget"
+        },
+        "heuristic": {
+          "$ref": "#/components/schemas/SearchBudget"
+        },
+        "candidates": {
+          "$ref": "#/components/schemas/MilpCandidateConfig"
+        },
+        "solver": {
+          "$ref": "#/components/schemas/MilpSolverConfig"
+        },
+        "max_tickets": {
+          "type": "integer",
+          "title": "Max Tickets"
+        },
+        "max_operations": {
+          "type": "integer",
+          "title": "Max Operations"
+        }
+      },
+      "type": "object",
+      "title": "HybridConfig",
+      "required": [
+        "budget",
+        "heuristic",
+        "candidates",
+        "solver",
+        "max_tickets",
+        "max_operations"
+      ]
+    },
+    "HybridDiagnostics": {
+      "properties": {
+        "outstanding_tickets": {
+          "type": "integer",
+          "title": "Outstanding Tickets",
+          "default": 0
+        },
+        "outstanding_drinks": {
+          "type": "integer",
+          "title": "Outstanding Drinks",
+          "default": 0
+        },
+        "outstanding_operations": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Outstanding Operations"
+        },
+        "scope_ticket_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Scope Ticket Ids",
+          "default": []
+        },
+        "scope_operations": {
+          "type": "integer",
+          "title": "Scope Operations",
+          "default": 0
+        },
+        "restricted_scope": {
+          "type": "boolean",
+          "title": "Restricted Scope",
+          "default": false
+        },
+        "initial_objective": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Initial Objective"
+        },
+        "initial_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Initial Error"
+        },
+        "heuristic_objective": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Heuristic Objective"
+        },
+        "milp_independent_objective": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Milp Independent Objective"
+        },
+        "selected_source": {
+          "type": "string",
+          "title": "Selected Source",
+          "default": "none"
+        },
+        "milp_skip_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Milp Skip Reason"
+        },
+        "milp_rejection_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Milp Rejection Reason"
+        },
+        "budget_operations": {
+          "type": "integer",
+          "title": "Budget Operations",
+          "default": 0
+        },
+        "budget_exhaustion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Budget Exhaustion"
+        },
+        "deadline_overrun_seconds": {
+          "type": "number",
+          "title": "Deadline Overrun Seconds",
+          "default": 0
+        },
+        "stage_seconds": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object",
+          "title": "Stage Seconds"
+        },
+        "total_seconds": {
+          "type": "number",
+          "title": "Total Seconds",
+          "default": 0
+        },
+        "dispatch_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dispatch Source"
+        },
+        "fallback_used": {
+          "type": "boolean",
+          "title": "Fallback Used",
+          "default": false
+        },
+        "stale_plan_rejections": {
+          "type": "integer",
+          "title": "Stale Plan Rejections",
+          "default": 0
+        },
+        "commitment_rejections": {
+          "type": "integer",
+          "title": "Commitment Rejections",
+          "default": 0
+        }
+      },
+      "type": "object",
+      "title": "HybridDiagnostics",
+      "required": [
+        "outstanding_tickets",
+        "outstanding_drinks",
+        "outstanding_operations",
+        "scope_ticket_ids",
+        "scope_operations",
+        "restricted_scope",
+        "initial_objective",
+        "initial_error",
+        "heuristic_objective",
+        "milp_independent_objective",
+        "selected_source",
+        "milp_skip_reason",
+        "milp_rejection_reason",
+        "budget_operations",
+        "budget_exhaustion",
+        "deadline_overrun_seconds",
+        "stage_seconds",
+        "total_seconds",
+        "dispatch_source",
+        "fallback_used",
+        "stale_plan_rejections",
+        "commitment_rejections"
+      ]
+    },
+    "Instruction": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/InstructionType"
+        },
+        "drink_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Drink Ids"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description"
+        },
+        "batch_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Batch Id"
+        },
+        "final_drink_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Final Drink Ids",
+          "default": []
+        },
+        "predecessor_instruction_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Predecessor Instruction Ids",
+          "default": []
+        },
+        "equipment_job_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Equipment Job Id"
+        },
+        "bartender_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bartender Id"
+        },
+        "state": {
+          "$ref": "#/components/schemas/InstructionState",
+          "default": "NOT_STARTED"
+        },
+        "displayed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Displayed At"
+        },
+        "resolved_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resolved At"
+        },
+        "staging_destinations": {
+          "items": {
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2
+          },
+          "type": "array",
+          "title": "Staging Destinations",
+          "default": []
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "drink_ids",
+        "description",
+        "batch_id",
+        "final_drink_ids",
+        "predecessor_instruction_ids",
+        "equipment_job_id",
+        "bartender_id",
+        "state",
+        "displayed_at",
+        "resolved_at",
+        "staging_destinations"
+      ],
+      "title": "Instruction"
+    },
+    "InstructionState": {
+      "type": "string",
+      "enum": ["NOT_STARTED", "STARTED", "DONE", "SKIPPED"],
+      "title": "InstructionState"
+    },
+    "InstructionType": {
+      "type": "string",
+      "enum": [
+        "PREPARE_AND_STAGE",
+        "GROUPED_PREPARATION",
+        "START_EQUIPMENT",
+        "RETRIEVE_AND_STAGE"
+      ],
+      "title": "InstructionType"
+    },
+    "MilpCandidateConfig": {
+      "properties": {
+        "max_group_size": {
+          "type": "integer",
+          "title": "Max Group Size"
+        },
+        "max_groups": {
+          "type": "integer",
+          "title": "Max Groups"
+        },
+        "max_probes": {
+          "type": "integer",
+          "title": "Max Probes"
+        }
+      },
+      "type": "object",
+      "title": "MilpCandidateConfig",
+      "required": ["max_group_size", "max_groups", "max_probes"]
+    },
+    "MilpDiagnostics": {
+      "properties": {
+        "solver_time_limit_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solver Time Limit Seconds"
+        },
+        "termination": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Termination"
+        },
+        "solver_has_incumbent": {
+          "type": "boolean",
+          "title": "Solver Has Incumbent",
+          "default": false
+        },
+        "solver_objective": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solver Objective"
+        },
+        "best_bound": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Best Bound"
+        },
+        "achieved_gap": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Achieved Gap"
+        },
+        "warm_start_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Warm Start Status"
+        },
+        "warm_start_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Warm Start Message"
+        },
+        "solution_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solution Source"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Message"
+        },
+        "evaluated_t": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evaluated T"
+        },
+        "evaluated_q": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evaluated Q"
+        },
+        "evaluated_outstanding_wait": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evaluated Outstanding Wait"
+        },
+        "evaluated_ticket_completion": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evaluated Ticket Completion"
+        },
+        "arrival_offset": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Arrival Offset"
+        },
+        "historical_wait": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Historical Wait"
+        },
+        "lateness_cost": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lateness Cost"
+        },
+        "max_start_left_shift_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Start Left Shift Seconds"
+        },
+        "objective_left_shift": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Objective Left Shift"
+        },
+        "operations": {
+          "type": "integer",
+          "title": "Operations",
+          "default": 0
+        },
+        "candidate_groups": {
+          "type": "integer",
+          "title": "Candidate Groups",
+          "default": 0
+        },
+        "mandatory_groups": {
+          "type": "integer",
+          "title": "Mandatory Groups",
+          "default": 0
+        },
+        "mandatory_pool_overflow": {
+          "type": "integer",
+          "title": "Mandatory Pool Overflow",
+          "default": 0
+        },
+        "mandatory_groups_over_size_limit": {
+          "type": "integer",
+          "title": "Mandatory Groups Over Size Limit",
+          "default": 0
+        },
+        "candidate_probes": {
+          "type": "integer",
+          "title": "Candidate Probes",
+          "default": 0
+        },
+        "group_limit_reached": {
+          "type": "boolean",
+          "title": "Group Limit Reached",
+          "default": false
+        },
+        "probe_limit_reached": {
+          "type": "boolean",
+          "title": "Probe Limit Reached",
+          "default": false
+        },
+        "binary_variables": {
+          "type": "integer",
+          "title": "Binary Variables",
+          "default": 0
+        },
+        "continuous_variables": {
+          "type": "integer",
+          "title": "Continuous Variables",
+          "default": 0
+        },
+        "constraints": {
+          "type": "integer",
+          "title": "Constraints",
+          "default": 0
+        },
+        "sequencing_arcs": {
+          "type": "integer",
+          "title": "Sequencing Arcs",
+          "default": 0
+        },
+        "equipment_jobs": {
+          "type": "integer",
+          "title": "Equipment Jobs",
+          "default": 0
+        },
+        "equipment_variables": {
+          "type": "integer",
+          "title": "Equipment Variables",
+          "default": 0
+        },
+        "equipment_constraints": {
+          "type": "integer",
+          "title": "Equipment Constraints",
+          "default": 0
+        },
+        "staging_variables": {
+          "type": "integer",
+          "title": "Staging Variables",
+          "default": 0
+        },
+        "staging_constraints": {
+          "type": "integer",
+          "title": "Staging Constraints",
+          "default": 0
+        },
+        "staging_preference_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Staging Preference Status"
+        },
+        "snapshot_seconds": {
+          "type": "number",
+          "title": "Snapshot Seconds",
+          "default": 0
+        },
+        "candidate_generation_seconds": {
+          "type": "number",
+          "title": "Candidate Generation Seconds",
+          "default": 0
+        },
+        "model_construction_seconds": {
+          "type": "number",
+          "title": "Model Construction Seconds",
+          "default": 0
+        },
+        "warm_start_validation_seconds": {
+          "type": "number",
+          "title": "Warm Start Validation Seconds",
+          "default": 0
+        },
+        "solver_translation_seconds": {
+          "type": "number",
+          "title": "Solver Translation Seconds",
+          "default": 0
+        },
+        "solver_seconds": {
+          "type": "number",
+          "title": "Solver Seconds",
+          "default": 0
+        },
+        "decoding_seconds": {
+          "type": "number",
+          "title": "Decoding Seconds",
+          "default": 0
+        },
+        "evaluation_seconds": {
+          "type": "number",
+          "title": "Evaluation Seconds",
+          "default": 0
+        },
+        "decoding_evaluation_seconds": {
+          "type": "number",
+          "title": "Decoding Evaluation Seconds",
+          "default": 0
+        },
+        "total_seconds": {
+          "type": "number",
+          "title": "Total Seconds",
+          "default": 0
+        },
+        "solver_node_limit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solver Node Limit"
+        },
+        "solver_nodes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solver Nodes"
+        },
+        "warm_start_available": {
+          "type": "boolean",
+          "title": "Warm Start Available",
+          "default": false
+        }
+      },
+      "type": "object",
+      "required": [
+        "solver_time_limit_seconds",
+        "termination",
+        "solver_has_incumbent",
+        "solver_objective",
+        "best_bound",
+        "achieved_gap",
+        "warm_start_status",
+        "warm_start_message",
+        "solution_source",
+        "message",
+        "evaluated_t",
+        "evaluated_q",
+        "evaluated_outstanding_wait",
+        "evaluated_ticket_completion",
+        "arrival_offset",
+        "historical_wait",
+        "lateness_cost",
+        "max_start_left_shift_seconds",
+        "objective_left_shift",
+        "operations",
+        "candidate_groups",
+        "mandatory_groups",
+        "mandatory_pool_overflow",
+        "mandatory_groups_over_size_limit",
+        "candidate_probes",
+        "group_limit_reached",
+        "probe_limit_reached",
+        "binary_variables",
+        "continuous_variables",
+        "constraints",
+        "sequencing_arcs",
+        "equipment_jobs",
+        "equipment_variables",
+        "equipment_constraints",
+        "staging_variables",
+        "staging_constraints",
+        "staging_preference_status",
+        "snapshot_seconds",
+        "candidate_generation_seconds",
+        "model_construction_seconds",
+        "warm_start_validation_seconds",
+        "solver_translation_seconds",
+        "solver_seconds",
+        "decoding_seconds",
+        "evaluation_seconds",
+        "decoding_evaluation_seconds",
+        "total_seconds",
+        "solver_node_limit",
+        "solver_nodes",
+        "warm_start_available"
+      ],
+      "title": "MilpDiagnostics",
+      "description": "Solver statistics and separately measured end-to-end planning phases."
+    },
+    "MilpSolverConfig": {
+      "properties": {
+        "time_limit_seconds": {
+          "type": "number",
+          "title": "Time Limit Seconds"
+        },
+        "relative_gap": {
+          "type": "number",
+          "title": "Relative Gap"
+        },
+        "absolute_gap": {
+          "type": "number",
+          "title": "Absolute Gap"
+        },
+        "max_nodes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Nodes"
+        }
+      },
+      "type": "object",
+      "title": "MilpSolverConfig",
+      "required": [
+        "time_limit_seconds",
+        "relative_gap",
+        "absolute_gap",
+        "max_nodes"
+      ]
+    },
+    "ObjectiveWeights": {
+      "properties": {
+        "time_weight": {
+          "type": "number",
+          "title": "Time Weight"
+        },
+        "quality_weight": {
+          "type": "number",
+          "title": "Quality Weight"
+        }
+      },
+      "type": "object",
+      "required": ["time_weight", "quality_weight"],
+      "title": "ObjectiveWeights"
+    },
+    "OperationalMetrics": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "title": "Revision",
+          "minimum": 0
+        },
+        "tickets_received": {
+          "type": "integer",
+          "title": "Tickets Received"
+        },
+        "tickets_ready": {
+          "type": "integer",
+          "title": "Tickets Ready"
+        },
+        "tickets_ready_for_pickup": {
+          "type": "integer",
+          "title": "Tickets Ready For Pickup"
+        },
+        "tickets_collected": {
+          "type": "integer",
+          "title": "Tickets Collected"
+        },
+        "drinks_ready": {
+          "type": "integer",
+          "title": "Drinks Ready"
+        },
+        "instructions_done": {
+          "type": "integer",
+          "title": "Instructions Done"
+        },
+        "instructions_skipped": {
+          "type": "integer",
+          "title": "Instructions Skipped"
+        },
+        "total_ready_wait_seconds": {
+          "type": "number",
+          "title": "Total Ready Wait Seconds"
+        },
+        "ready_wait_seconds": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/WaitStatistics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reserved_zones": {
+          "type": "integer",
+          "title": "Reserved Zones"
+        },
+        "reserved_drink_positions": {
+          "type": "integer",
+          "title": "Reserved Drink Positions"
+        },
+        "occupied_equipment_slots": {
+          "type": "integer",
+          "title": "Occupied Equipment Slots"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Started At"
+        },
+        "measured_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Measured At"
+        },
+        "ready_to_pickup_seconds": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/WaitStatistics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recorded_ready_waits": {
+          "type": "integer",
+          "title": "Recorded Ready Waits"
+        },
+        "recorded_pickup_waits": {
+          "type": "integer",
+          "title": "Recorded Pickup Waits"
+        },
+        "backlog": {
+          "items": {
+            "$ref": "#/components/schemas/BacklogPoint"
+          },
+          "type": "array",
+          "title": "Backlog"
+        },
+        "bartender_utilization": {
+          "$ref": "#/components/schemas/Utilization"
+        },
+        "equipment_utilization": {
+          "$ref": "#/components/schemas/Utilization"
+        },
+        "staging_utilization": {
+          "$ref": "#/components/schemas/Utilization"
+        }
+      },
+      "type": "object",
+      "required": [
+        "session_id",
+        "revision",
+        "tickets_received",
+        "tickets_ready",
+        "tickets_ready_for_pickup",
+        "tickets_collected",
+        "drinks_ready",
+        "instructions_done",
+        "instructions_skipped",
+        "total_ready_wait_seconds",
+        "ready_wait_seconds",
+        "reserved_zones",
+        "reserved_drink_positions",
+        "occupied_equipment_slots",
+        "started_at",
+        "measured_at",
+        "ready_to_pickup_seconds",
+        "recorded_ready_waits",
+        "recorded_pickup_waits",
+        "backlog",
+        "bartender_utilization",
+        "equipment_utilization",
+        "staging_utilization"
+      ],
+      "title": "OperationalMetrics"
+    },
+    "OptimizerReport": {
+      "properties": {
+        "planning_pass_id": {
+          "type": "string",
+          "title": "Planning Pass Id"
+        },
+        "sequence": {
+          "type": "integer",
+          "title": "Sequence"
+        },
+        "session_id": {
+          "type": "string",
+          "title": "Session Id"
+        },
+        "planned_from_revision": {
+          "type": "integer",
+          "title": "Planned From Revision"
+        },
+        "planned_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Planned At"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["issued", "idle", "rejected", "superseded"],
+          "title": "Outcome"
+        },
+        "planning_failed": {
+          "type": "boolean",
+          "title": "Planning Failed"
+        },
+        "scored_ticket_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Scored Ticket Count"
+        },
+        "comparison": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/PlanComparison"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objective_weights": {
+          "$ref": "#/components/schemas/ObjectiveWeights"
+        },
+        "selected_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected Source"
+        },
+        "committed_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Committed Source"
+        },
+        "heuristic_improvements": {
+          "type": "integer",
+          "title": "Heuristic Improvements"
+        },
+        "milp_improved_incumbent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Milp Improved Incumbent"
+        },
+        "solver_termination": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solver Termination"
+        },
+        "elapsed_seconds": {
+          "type": "number",
+          "title": "Elapsed Seconds"
+        },
+        "fallback_used": {
+          "type": "boolean",
+          "title": "Fallback Used"
+        },
+        "commitment_rejections": {
+          "type": "integer",
+          "title": "Commitment Rejections"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error"
+        },
+        "planning": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HybridDiagnostics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "milp": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/MilpDiagnostics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "predicted_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Predicted Score"
+        },
+        "predicted_time_cost": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Predicted Time Cost"
+        },
+        "predicted_quality_cost": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Predicted Quality Cost"
+        },
+        "dispatch": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/DispatchDiagnostics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "planning_pass_id",
+        "sequence",
+        "session_id",
+        "planned_from_revision",
+        "planned_at",
+        "outcome",
+        "planning_failed",
+        "scored_ticket_count",
+        "comparison",
+        "objective_weights",
+        "selected_source",
+        "committed_source",
+        "heuristic_improvements",
+        "milp_improved_incumbent",
+        "solver_termination",
+        "elapsed_seconds",
+        "fallback_used",
+        "commitment_rejections",
+        "error",
+        "planning",
+        "milp",
+        "predicted_score",
+        "predicted_time_cost",
+        "predicted_quality_cost",
+        "dispatch"
+      ],
+      "title": "OptimizerReport"
+    },
+    "OptimizerStatus": {
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "ok",
+          "title": "Status",
+          "default": "ok"
+        },
+        "session_id": {
+          "type": "string",
+          "title": "Session Id",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "title": "Revision",
+          "minimum": 0
+        },
+        "solver_unavailable_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solver Unavailable Reason"
+        },
+        "counters": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object",
+          "title": "Counters"
+        },
+        "latest": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/OptimizerReport"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_issued": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/OptimizerReport"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "session_planning": {
+          "$ref": "#/components/schemas/PlanningSummary"
+        },
+        "planning_history": {
+          "items": {
+            "$ref": "#/components/schemas/PlanningDecision"
+          },
+          "type": "array",
+          "title": "Planning History"
+        }
+      },
+      "type": "object",
+      "required": [
+        "status",
+        "session_id",
+        "revision",
+        "solver_unavailable_reason",
+        "counters",
+        "latest",
+        "last_issued",
+        "session_planning",
+        "planning_history"
+      ],
+      "title": "OptimizerStatus"
+    },
+    "OrderLine": {
+      "properties": {
+        "definition_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Definition Id"
+        },
+        "quantity": {
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Quantity",
+          "default": 1
+        },
+        "modifiers": {
+          "items": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1
+          },
+          "type": "array",
+          "maxItems": 30,
+          "title": "Modifiers",
+          "default": []
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": ["definition_id"],
+      "title": "OrderLine"
+    },
+    "PlanComparison": {
+      "properties": {
+        "ticket_count": {
+          "type": "integer",
+          "title": "Ticket Count"
+        },
+        "fifo_wait_cost": {
+          "type": "number",
+          "title": "Fifo Wait Cost"
+        },
+        "selected_wait_cost": {
+          "type": "number",
+          "title": "Selected Wait Cost"
+        },
+        "fifo_prep_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fifo Prep Seconds"
+        },
+        "selected_prep_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected Prep Seconds"
+        },
+        "wait_cost_difference": {
+          "type": "number",
+          "title": "Wait Cost Difference"
+        },
+        "wait_cost_improvement_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Wait Cost Improvement Percent"
+        }
+      },
+      "type": "object",
+      "required": [
+        "ticket_count",
+        "fifo_wait_cost",
+        "selected_wait_cost",
+        "fifo_prep_seconds",
+        "selected_prep_seconds",
+        "wait_cost_difference",
+        "wait_cost_improvement_percent"
+      ],
+      "title": "PlanComparison"
+    },
+    "PlanningBudget": {
+      "properties": {
+        "max_operations": {
+          "type": "integer",
+          "title": "Max Operations"
+        },
+        "max_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Seconds"
+        },
+        "validation_reserve_seconds": {
+          "type": "number",
+          "title": "Validation Reserve Seconds"
+        },
+        "minimum_solver_seconds": {
+          "type": "number",
+          "title": "Minimum Solver Seconds"
+        }
+      },
+      "type": "object",
+      "title": "PlanningBudget",
+      "required": [
+        "max_operations",
+        "max_seconds",
+        "validation_reserve_seconds",
+        "minimum_solver_seconds"
+      ]
+    },
+    "PlanningDecision": {
+      "properties": {
+        "planning_pass_id": {
+          "type": "string",
+          "title": "Planning Pass Id"
+        },
+        "sequence": {
+          "type": "integer",
+          "title": "Sequence"
+        },
+        "session_id": {
+          "type": "string",
+          "title": "Session Id"
+        },
+        "planned_from_revision": {
+          "type": "integer",
+          "title": "Planned From Revision"
+        },
+        "planned_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Planned At"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["issued", "idle", "rejected", "superseded"],
+          "title": "Outcome"
+        },
+        "planning_failed": {
+          "type": "boolean",
+          "title": "Planning Failed"
+        },
+        "scored_ticket_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Scored Ticket Count"
+        },
+        "comparison": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/PlanComparison"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objective_weights": {
+          "$ref": "#/components/schemas/ObjectiveWeights"
+        },
+        "selected_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected Source"
+        },
+        "committed_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Committed Source"
+        },
+        "heuristic_improvements": {
+          "type": "integer",
+          "title": "Heuristic Improvements"
+        },
+        "milp_improved_incumbent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Milp Improved Incumbent"
+        },
+        "solver_termination": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solver Termination"
+        },
+        "elapsed_seconds": {
+          "type": "number",
+          "title": "Elapsed Seconds"
+        },
+        "fallback_used": {
+          "type": "boolean",
+          "title": "Fallback Used"
+        },
+        "commitment_rejections": {
+          "type": "integer",
+          "title": "Commitment Rejections"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error"
+        },
+        "dispatch": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/DispatchDiagnostics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "planning_pass_id",
+        "sequence",
+        "session_id",
+        "planned_from_revision",
+        "planned_at",
+        "outcome",
+        "planning_failed",
+        "scored_ticket_count",
+        "comparison",
+        "objective_weights",
+        "selected_source",
+        "committed_source",
+        "heuristic_improvements",
+        "milp_improved_incumbent",
+        "solver_termination",
+        "elapsed_seconds",
+        "fallback_used",
+        "commitment_rejections",
+        "error",
+        "dispatch"
+      ],
+      "title": "PlanningDecision"
+    },
+    "PlanningLatency": {
+      "properties": {
+        "count": {
+          "type": "integer",
+          "title": "Count"
+        },
+        "min_seconds": {
+          "type": "number",
+          "title": "Min Seconds"
+        },
+        "mean_seconds": {
+          "type": "number",
+          "title": "Mean Seconds"
+        },
+        "max_seconds": {
+          "type": "number",
+          "title": "Max Seconds"
+        }
+      },
+      "type": "object",
+      "required": ["count", "min_seconds", "mean_seconds", "max_seconds"],
+      "title": "PlanningLatency"
+    },
+    "PlanningSummary": {
+      "properties": {
+        "completed_passes": {
+          "type": "integer",
+          "title": "Completed Passes"
+        },
+        "comparable_passes": {
+          "type": "integer",
+          "title": "Comparable Passes"
+        },
+        "improved_passes": {
+          "type": "integer",
+          "title": "Improved Passes"
+        },
+        "improved_pass_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Improved Pass Percent"
+        },
+        "percentage_passes": {
+          "type": "integer",
+          "title": "Percentage Passes"
+        },
+        "peak_improvement_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Peak Improvement Percent"
+        },
+        "mean_improvement_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean Improvement Percent"
+        },
+        "selected_continuations": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object",
+          "title": "Selected Continuations"
+        },
+        "committed_instructions": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object",
+          "title": "Committed Instructions"
+        },
+        "latency": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/PlanningLatency"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "heuristic_improvements": {
+          "type": "integer",
+          "title": "Heuristic Improvements"
+        },
+        "milp_improvements": {
+          "type": "integer",
+          "title": "Milp Improvements"
+        },
+        "fallback_passes": {
+          "type": "integer",
+          "title": "Fallback Passes"
+        },
+        "commitment_rejections": {
+          "type": "integer",
+          "title": "Commitment Rejections"
+        },
+        "rejected_passes": {
+          "type": "integer",
+          "title": "Rejected Passes"
+        },
+        "failed_planning_passes": {
+          "type": "integer",
+          "title": "Failed Planning Passes"
+        },
+        "dispatch": {
+          "$ref": "#/components/schemas/DispatchSummary"
+        }
+      },
+      "type": "object",
+      "required": [
+        "completed_passes",
+        "comparable_passes",
+        "improved_passes",
+        "improved_pass_percent",
+        "percentage_passes",
+        "peak_improvement_percent",
+        "mean_improvement_percent",
+        "selected_continuations",
+        "committed_instructions",
+        "latency",
+        "heuristic_improvements",
+        "milp_improvements",
+        "fallback_passes",
+        "commitment_rejections",
+        "rejected_passes",
+        "failed_planning_passes",
+        "dispatch"
+      ],
+      "title": "PlanningSummary"
+    },
+    "PreparationProfile": {
+      "properties": {
+        "family": {
+          "type": "string",
+          "title": "Family"
+        },
+        "estimated_single_seconds": {
+          "type": "number",
+          "title": "Estimated Single Seconds"
+        },
+        "estimated_additional_drink_seconds": {
+          "type": "number",
+          "title": "Estimated Additional Drink Seconds"
+        },
+        "required_equipment_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Required Equipment Kinds",
+          "default": []
+        },
+        "estimated_unattended_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Estimated Unattended Seconds"
+        },
+        "glassware_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Glassware Kind"
+        },
+        "ingredient_setup_groups": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Ingredient Setup Groups",
+          "default": []
+        },
+        "tool_setup_groups": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Tool Setup Groups",
+          "default": []
+        }
+      },
+      "type": "object",
+      "required": [
+        "family",
+        "estimated_single_seconds",
+        "estimated_additional_drink_seconds",
+        "required_equipment_kinds",
+        "estimated_unattended_seconds",
+        "glassware_kind",
+        "ingredient_setup_groups",
+        "tool_setup_groups"
+      ],
+      "title": "PreparationProfile",
+      "description": "Candidate inputs to an eventual instruction-duration estimator.\n\nTime fields are *not* added or interpreted by the catalog. In particular,\nunattended processing time is distinct from bartender labor time."
+    },
+    "QualityDimension": {
+      "type": "string",
+      "enum": [
+        "TEMPERATURE",
+        "DILUTION",
+        "TEXTURE",
+        "SEPARATION",
+        "CARBONATION",
+        "PRESENTATION"
+      ],
+      "title": "QualityDimension",
+      "description": "Qualitative degradation categories; no physical model is implied."
+    },
+    "QualityProfile": {
+      "properties": {
+        "dimensions": {
+          "items": {
+            "$ref": "#/components/schemas/QualityDimension"
+          },
+          "type": "array",
+          "title": "Dimensions",
+          "default": []
+        },
+        "holding_grace_seconds": {
+          "type": "number",
+          "title": "Holding Grace Seconds",
+          "default": 0
+        },
+        "holding_sensitivity": {
+          "type": "number",
+          "title": "Holding Sensitivity",
+          "default": 0
+        },
+        "processing_grace_seconds": {
+          "type": "number",
+          "title": "Processing Grace Seconds",
+          "default": 0
+        },
+        "processing_sensitivity": {
+          "type": "number",
+          "title": "Processing Sensitivity",
+          "default": 0
+        }
+      },
+      "type": "object",
+      "title": "QualityProfile",
+      "description": "Configurable, uncalibrated parameters for future quality-cost models.",
+      "required": [
+        "dimensions",
+        "holding_grace_seconds",
+        "holding_sensitivity",
+        "processing_grace_seconds",
+        "processing_sensitivity"
+      ]
+    },
+    "SearchBudget": {
+      "properties": {
+        "max_generated": {
+          "type": "integer",
+          "title": "Max Generated",
+          "default": 420
+        },
+        "max_evaluations": {
+          "type": "integer",
+          "title": "Max Evaluations",
+          "default": 96
+        },
+        "max_iterations": {
+          "type": "integer",
+          "title": "Max Iterations",
+          "default": 5
+        },
+        "horizon": {
+          "type": "integer",
+          "title": "Horizon",
+          "default": 18
+        },
+        "max_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Seconds",
+          "default": 0.045
+        }
+      },
+      "type": "object",
+      "title": "SearchBudget",
+      "description": "Per-snapshot operation caps and optional cooperative wall-clock limit.",
+      "required": [
+        "max_generated",
+        "max_evaluations",
+        "max_iterations",
+        "horizon",
+        "max_seconds"
+      ]
+    },
+    "ServerTransfer": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "receiving_server_id": {
+          "type": "string",
+          "title": "Receiving Server Id"
+        }
+      },
+      "type": "object",
+      "required": ["id", "receiving_server_id"],
+      "title": "ServerTransfer"
+    },
+    "SnapshotView": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "title": "Revision",
+          "minimum": 0
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Published At"
+        },
+        "tickets": {
+          "items": {
+            "$ref": "#/components/schemas/TicketView"
+          },
+          "type": "array",
+          "title": "Tickets"
+        },
+        "ready_for_pickup_ticket_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Ready For Pickup Ticket Ids"
+        },
+        "bartenders": {
+          "items": {
+            "$ref": "#/components/schemas/Bartender"
+          },
+          "type": "array",
+          "title": "Bartenders"
+        },
+        "instructions": {
+          "items": {
+            "$ref": "#/components/schemas/Instruction"
+          },
+          "type": "array",
+          "title": "Instructions"
+        },
+        "batches": {
+          "items": {
+            "$ref": "#/components/schemas/Batch"
+          },
+          "type": "array",
+          "title": "Batches"
+        },
+        "equipment": {
+          "$ref": "#/components/schemas/EquipmentView"
+        },
+        "zones": {
+          "items": {
+            "$ref": "#/components/schemas/Zone"
+          },
+          "type": "array",
+          "title": "Zones"
+        },
+        "zone_order": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Zone Order"
+        },
+        "servers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object",
+          "title": "Servers"
+        },
+        "recipe_names": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object",
+          "title": "Recipe Names"
+        },
+        "reconciled_equipment_starts": {
+          "items": {
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "format": "date-time"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2
+          },
+          "type": "array",
+          "title": "Reconciled Equipment Starts"
+        }
+      },
+      "type": "object",
+      "required": [
+        "session_id",
+        "revision",
+        "published_at",
+        "tickets",
+        "ready_for_pickup_ticket_ids",
+        "bartenders",
+        "instructions",
+        "batches",
+        "equipment",
+        "zones",
+        "zone_order",
+        "servers",
+        "recipe_names",
+        "reconciled_equipment_starts"
+      ],
+      "title": "SnapshotView"
+    },
+    "TicketIntake": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id"
+        },
+        "server_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Server Id"
+        },
+        "display_number": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Display Number"
+        },
+        "pos_reference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pos Reference"
+        },
+        "drinks": {
+          "items": {
+            "$ref": "#/components/schemas/OrderLine"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Drinks"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": ["id", "drinks"],
+      "title": "TicketIntake"
+    },
+    "TicketState": {
+      "type": "string",
+      "enum": ["NOT_STARTED", "STARTED", "READY"],
+      "title": "TicketState"
+    },
+    "TicketView": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "display_number": {
+          "type": "string",
+          "title": "Display Number"
+        },
+        "pos_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pos Reference"
+        },
+        "arrived_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Arrived At"
+        },
+        "ready_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ready At"
+        },
+        "collected_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Collected At"
+        },
+        "completed_drinks": {
+          "type": "integer",
+          "title": "Completed Drinks"
+        },
+        "drinks": {
+          "items": {
+            "$ref": "#/components/schemas/Drink"
+          },
+          "type": "array",
+          "title": "Drinks"
+        },
+        "state": {
+          "$ref": "#/components/schemas/TicketState"
+        },
+        "collected": {
+          "type": "boolean",
+          "title": "Collected"
+        },
+        "zone_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Zone Ids"
+        },
+        "server_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Server Id"
+        },
+        "server_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Server Name"
+        },
+        "pending_server_transfer": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ServerTransfer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "display_number",
+        "pos_reference",
+        "arrived_at",
+        "ready_at",
+        "collected_at",
+        "completed_drinks",
+        "drinks",
+        "state",
+        "collected",
+        "zone_ids",
+        "server_id",
+        "server_name",
+        "pending_server_transfer"
+      ],
+      "title": "TicketView"
+    },
+    "TransferAcceptance": {
+      "properties": {
+        "server_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Server Id"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": ["server_id"],
+      "title": "TransferAcceptance"
+    },
+    "TransferRequest": {
+      "properties": {
+        "server_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Server Id"
+        },
+        "receiving_server_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Receiving Server Id"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": ["server_id", "receiving_server_id"],
+      "title": "TransferRequest"
+    },
+    "Utilization": {
+      "properties": {
+        "occupied_seconds": {
+          "type": "number",
+          "title": "Occupied Seconds"
+        },
+        "capacity_seconds": {
+          "type": "number",
+          "title": "Capacity Seconds"
+        }
+      },
+      "type": "object",
+      "required": ["occupied_seconds", "capacity_seconds"],
+      "title": "Utilization"
+    },
+    "WaitStatistics": {
+      "properties": {
+        "mean": {
+          "type": "number",
+          "title": "Mean"
+        },
+        "median": {
+          "type": "number",
+          "title": "Median"
+        },
+        "p90": {
+          "type": "number",
+          "title": "P90"
+        },
+        "p95": {
+          "type": "number",
+          "title": "P95"
+        },
+        "maximum": {
+          "type": "number",
+          "title": "Maximum"
+        }
+      },
+      "type": "object",
+      "required": ["mean", "median", "p90", "p95", "maximum"],
+      "title": "WaitStatistics"
+    },
+    "Zone": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "capacity": {
+          "type": "integer",
+          "title": "Capacity",
+          "default": 1
+        },
+        "state": {
+          "$ref": "#/components/schemas/ZoneState",
+          "default": "AVAILABLE"
+        },
+        "ticket_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ticket Id"
+        },
+        "drink_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Drink Ids",
+          "default": []
+        }
+      },
+      "type": "object",
+      "required": ["id", "capacity", "state", "ticket_id", "drink_ids"],
+      "title": "Zone"
+    },
+    "ZoneState": {
+      "type": "string",
+      "enum": ["AVAILABLE", "ASSIGNED", "READY"],
+      "title": "ZoneState"
+    }
+  },
+  "responses": {
+    "get /api/v1/health": {
+      "$ref": "#/components/schemas/Health"
+    },
+    "get /api/v1/state": {
+      "$ref": "#/components/schemas/SnapshotView"
+    },
+    "get /api/v1/catalog": {
+      "items": {
+        "$ref": "#/components/schemas/DrinkDefinition"
+      },
+      "type": "array",
+      "title": "Response Catalog Api V1 Catalog Get"
+    },
+    "get /api/v1/tickets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/TicketView"
+      },
+      "title": "Response Tickets Api V1 Tickets Get"
+    },
+    "post /api/v1/tickets": {
+      "$ref": "#/components/schemas/SnapshotView"
+    },
+    "get /api/v1/tickets/{ticket_id}": {
+      "$ref": "#/components/schemas/TicketView"
+    },
+    "get /api/v1/bartenders": {
+      "items": {
+        "$ref": "#/components/schemas/Bartender"
+      },
+      "type": "array",
+      "title": "Response Bartenders Api V1 Bartenders Get"
+    },
+    "post /api/v1/bartenders/{bartender_id}/clock-in": {
+      "$ref": "#/components/schemas/SnapshotView"
+    },
+    "post /api/v1/bartenders/{bartender_id}/clock-out": {
+      "$ref": "#/components/schemas/SnapshotView"
+    },
+    "get /api/v1/bartenders/{bartender_id}/instruction": {
+      "$ref": "#/components/schemas/CurrentInstruction"
+    },
+    "post /api/v1/bartenders/{bartender_id}/instructions/{instruction_id}/done": {
+      "$ref": "#/components/schemas/SnapshotView"
+    },
+    "post /api/v1/bartenders/{bartender_id}/instructions/{instruction_id}/skip": {
+      "$ref": "#/components/schemas/SnapshotView"
+    },
+    "get /api/v1/pickup": {
+      "items": {
+        "$ref": "#/components/schemas/TicketView"
+      },
+      "type": "array",
+      "title": "Response Ready For Pickup Api V1 Pickup Get"
+    },
+    "post /api/v1/tickets/{ticket_id}/collect": {
+      "$ref": "#/components/schemas/SnapshotView"
+    },
+    "get /api/v1/zones": {
+      "items": {
+        "$ref": "#/components/schemas/Zone"
+      },
+      "type": "array",
+      "title": "Response Zones Api V1 Zones Get"
+    },
+    "post /api/v1/zones/{zone_id}/reserve/{ticket_id}": {
+      "$ref": "#/components/schemas/SnapshotView"
+    },
+    "post /api/v1/tickets/{ticket_id}/server-transfers": {
+      "$ref": "#/components/schemas/SnapshotView"
+    },
+    "post /api/v1/tickets/{ticket_id}/server-transfers/{transfer_id}/accept": {
+      "$ref": "#/components/schemas/SnapshotView"
+    },
+    "get /api/v1/equipment": {
+      "$ref": "#/components/schemas/EquipmentView"
+    },
+    "post /api/v1/equipment/skipped-starts/{instruction_id}/reconcile": {
+      "$ref": "#/components/schemas/SnapshotView"
+    },
+    "get /api/v1/metrics": {
+      "$ref": "#/components/schemas/OperationalMetrics"
+    },
+    "get /api/v1/config": {
+      "$ref": "#/components/schemas/Configuration"
+    },
+    "get /api/v1/optimizer/diagnostics": {
+      "$ref": "#/components/schemas/OptimizerStatus"
+    },
+    "post /api/v1/demo/reset": {
+      "$ref": "#/components/schemas/SnapshotView"
+    }
+  }
+}
