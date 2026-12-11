@@ -5,12 +5,19 @@ illustrative and have no calibration against observed restaurant data.
 
 ## Reproduction
 
-From the repository root with the project environment active, install `.[forecasting]` if needed.
+From the repository root with the project environment active, install the forecasting extra.
 
 ```text
+python -m pip install -e ".[forecasting]"
 python examples/forecast_phase25.py --smoke
 python examples/forecast_phase25.py
 python examples/forecast_phase25.py --summarize-only
+```
+
+To run the full public quality checks, install the same extras used by CI.
+
+```text
+python -m pip install -e ".[forecasting-phase4,milp,dev]"
 ruff check .
 ruff format --check .
 python -m pytest -q

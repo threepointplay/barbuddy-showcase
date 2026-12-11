@@ -30,13 +30,13 @@ by their SHA-256 digest. A fit can be reused when scoring another grid or after 
 scoring. `--threads` defaults to two and `--epochs` can override the study's epoch budget.
 
 ```text
-python examples/forecast_phase3a.py --predict <runs/checkpoint.pt> --partition unseen --seed-block 0 --shift 0 --minute 90
+python examples/forecast_phase3a.py --predict "path/to/checkpoint.pt" --partition unseen --seed-block 0 --shift 0 --minute 90
 python -m pip install matplotlib
 python examples/plot_forecast_phase3a.py artifacts/forecasting/phase3a artifacts/forecasting/phase3a/learning-curves.png
 ```
 
 The prediction example loads the checkpoint on CPU and prints the ten-bucket contract JSON for a
-single development origin. Replace `<runs/checkpoint.pt>` with the full path to the `.pt` file.
+single development origin. Replace `path/to/checkpoint.pt` with the full path to the `.pt` file.
 Application callers can pass an `ObservationSnapshot` through `sequence_frame` with the saved
 lookback and call `NeuralDemandProvider.predict` with the frame and generation time.
 

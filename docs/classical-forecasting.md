@@ -11,8 +11,7 @@ Phase 2 test results below have already been examined.
 
 ## Reproduce an experiment
 
-Install the optional training dependencies from the repository root. The rolling average, scheduler,
-and application run independently of those dependencies.
+Install the optional training dependencies from the repository root. The rolling-average smoke example uses only the base package.
 
 ```text
 python -m pip install -e ".[forecasting]"

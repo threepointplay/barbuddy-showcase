@@ -14,6 +14,8 @@ Conceived through firsthand hospitality experience, BarBuddy was independently d
 
 *Wait improvement compares hybrid scheduling with Live FIFO in a controlled, deterministic-budget synthetic batching workload. Ticket wait runs from arrival to READY.*
 
+**Explore BarBuddy** · [Product demo](#product-demonstration) · [Implementation guide](docs/implementation.md) · [Architecture](docs/architecture.md) · [Optimization benchmarks](docs/benchmarks.md) · [Forecasting research](docs/forecasting-benchmarks.md)
+
 ## Product Demonstration
 
 See BarBuddy in action, from intelligent task allocation
@@ -237,7 +239,12 @@ Live operational views follow synchronized state updates, while analytical repor
 
 ## Software Quality
 
-The disclosed Python suite exercises forecasting, state validation, and concurrent resource commitments. The frontend suite covers typed client transport, revision handling, accessible workflows, and the Optimization Lab. The full application audit also exercised the live FastAPI and multi-client browser workflows. [Verification and CI](docs/testing.md)
+| Verified test scope | Python (pytest) | Frontend (Vitest) | Browser (Playwright) |
+| --- | ---: | ---: | ---: |
+| Complete private application | **446 passed** | **29 passed** | **2 passed** |
+| Independently runnable public showcase | **159 passed** | **29 passed** | **1 passed** |
+
+The public suite covers forecasting, concurrent resource commitments, typed client transport, and browser navigation. The live-backend smoke test and the multi-client browser workflow require the complete application. [Verification and CI](docs/testing.md)
 
 ## Explore the Implementation
 

@@ -84,8 +84,7 @@ This distribution retains the generated contract shapes and omits selected plann
 Successful output validators require the default and nullable fields serialized
 by FastAPI. Request fields retain the optionality in OpenAPI. The generator
 fails on unsupported validation keywords so contract changes can be reviewed.
-Commit both generated files with a contract update. Pass a different schema URL
-or local JSON file with `npm run api:types -- <source>` if needed. The WebSocket
+The generator also accepts a local OpenAPI JSON file, for example `npm run api:types -- ./openapi.json`. Review generated contracts against the showcase source boundary before publishing them. The WebSocket
 message type uses the same `SnapshotView` as the state endpoint.
 
 ## Checks

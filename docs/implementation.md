@@ -22,7 +22,7 @@ Use Python 3.12 from the repository root. The baseline, synthetic generator and 
 ```sh
 python -m pip install -e .
 python examples/forecast_smoke.py
-python -m pip install -e ".[forecasting-phase4,dev]"
+python -m pip install -e ".[forecasting-phase4,milp,dev]"
 ruff check .
 ruff format --check .
 python -m pytest
